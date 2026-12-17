@@ -13,7 +13,7 @@ Every phase below must satisfy all five Engineering Standards from `PROJECT_SPEC
 ---
 
 ## Phase 0 — Technical Research and Architecture
-**Status:** `IN PROGRESS` (Deliverables authored; awaiting stakeholder review & approval to begin Phase 1)
+**Status:** `DONE` (Approved — Alternative A selected; ADRs 0001–0006 accepted)
 
 ### Goals
 - Inspect local Windows hardware, GPU capabilities, and installed toolchains.
@@ -37,14 +37,15 @@ Every phase below must satisfy all five Engineering Standards from `PROJECT_SPEC
 ---
 
 ## Phase 1 — Core Runtime & Scene System
-**Status:** `PENDING`
+**Status:** `DONE` (Verified: 16/16 pytest passing, `mypy --strict` 0 errors, `ruff` 0 errors, CLI & API acceptance verified)
 
 ### Scope
-- Set up isolated Python 3.13 `.venv` and install Phase 1 dependencies (`numpy`, `pydantic`, `pyyaml`, `typer`, `pytest`, `mypy`, `ruff`).
-- Implement `hce.core`: runtime config, structured JSON logging, typed exceptions, deterministic 3D math (vectors, quaternions, 4×4 TRS matrices).
-- Implement `hce.scene`: versioned `Scene` schema (`schema_version: "1.0"`), object hierarchy (parent-child), local & world transform resolution, JSON/YAML serialization & JSON Schema export.
-- Implement `hce.geometry`: procedural mesh representation (`MeshData`: positions, normals, uvs, indices) and primitive builders (`cube`, `sphere`, `plane`, `cylinder`, `cone`, `custom_mesh`, plus optional beveled edges).
-- Implement initial `hce.api` and `hce.cli` (`init`, `scene create/inspect/validate`, `object add/update/delete`, `schema export`) with `--json` structured output.
+- [x] Isolated Python `3.13.15` `.venv` with all core and dev wheels (`numpy`, `pydantic`, `pyyaml`, `typer`, `wgpu`, `pillow`, `pycairo`, `pytest`, `mypy`, `ruff`).
+- [x] `hce.core`: runtime config, structured JSON/text logging, typed error hierarchy, deterministic right-handed 3D math (`compose_trs`, Euler/Quaternion, AABB, normal transforms).
+- [x] `hce.scene`: versioned `SceneSpec` (`schema_version: "1.0"`), object hierarchy, cycle detection, local/world transform resolution, deterministic JSON/YAML serialization & JSON Schema export.
+- [x] `hce.geometry`: validated `MeshData`, mesh operations (`transform_mesh`, `merge_meshes`, `convert_to_flat_shaded`), primitives (`cube`, `sphere`, `plane`, `cylinder`, `cone`, `custom_mesh`, `procedural_surface`).
+- [x] `hce.api` & `hce.cli`: `init_project`, `SceneBuilder`, and `hce` CLI (`info`, `init`, `schema export`, `scene create/validate/inspect`, `object add/update/remove/list`) with `--json` output.
+- [x] Automated tests (`tests/`), API/CLI documentation (`docs/api/phase1-core-runtime.md`), and runnable examples (`examples/phase1_basic_scene.py`, `examples/phase1_basic_scene.yaml`).
 
 ### Acceptance Criteria
 - An AI Agent can create a multi-object hierarchical 3D scene via CLI or Python API, save it to JSON/YAML, reload it deterministically, and validate all local/world transforms and geometry buffers with passing automated tests.
@@ -52,16 +53,15 @@ Every phase below must satisfy all five Engineering Standards from `PROJECT_SPEC
 ---
 
 ## Phase 2 — Headless Rendering Foundation
-**Status:** `PENDING`
+**Status:** `DONE` (Verified on Intel UHD Graphics 730 via both D3D12 & Vulkan: 24/24 pytest passing, `mypy --strict` 0 errors, `ruff` 0 errors, headless PNG showcase visually verified)
 
 ### Scope
-- Install `wgpu` and `pillow`; verify headless offscreen adapter/device creation on the local **Intel UHD Graphics 730** (D3D12 & Vulkan).
-- Implement `hce.graphics`: thin `wgpu` Graphics Abstraction Layer (adapter selection, `HCE_GPU_BACKEND` override, offscreen `GPUTexture` targets, MSAA resolve, aligned staging buffer readback).
-- Implement `hce.material`: `flat`, `gradient`, `toon` (stepped diffuse + rim + specular), `textured`, and `transparent` materials via pluggable WGSL shader pipelines.
-- Implement `hce.renderer`: `PerspectiveCamera` and `OrthographicCamera`, directional/ambient/point lighting, Pass 1 shadow map, Pass 2 MRT main 3D pass, configurable resolution.
-- Implement `hce.renderer.preview`: single-frame fast preview & framing/visibility diagnostics JSON.
-- Implement `hce.export.png`: PNG frame writer.
-- Extend CLI (`material`, `camera`, `preview`, `render-frame`).
+- [x] Verified `wgpu 0.33.0` headless adapter/device creation on **Intel(R) UHD Graphics 730** across both `D3D12` and `Vulkan`.
+- [x] `hce.graphics`: thin `wgpu` Graphics Abstraction Layer (`GpuContext`, `GpuInfo`, `OffscreenTarget`, `GpuMesh`, cross-vendor adapter ranking & `HCE_GPU_BACKEND` override).
+- [x] `hce.renderer`: `PerspectiveCamera` & `OrthographicCamera` (WebGPU `[0, 1]` NDC), directional/ambient/point lighting, `depth32float` shadow map (3×3 PCF), stylized WGSL shaders (`flat`, `gradient`, `toon`, `textured`, back-to-front `transparent`), 4× MSAA resolve, and AI framing diagnostics.
+- [x] `hce.export.png`: deterministic RGBA8 PNG frame writer (`save_png`).
+- [x] Extended `SceneSpec`/`Scene`/`SceneBuilder` (`LightSpec`, `add_light`) and `hce` CLI (`material add`, `camera add`, `light add`, `preview`, `render-frame`).
+- [x] Automated GPU integration tests (`tests/test_camera_and_lights.py`, `tests/test_headless_renderer.py`), docs (`docs/api/phase2-rendering.md`), and showcase (`examples/phase2_stylized_scene.py`).
 
 ### Acceptance Criteria
 - HCE headlessly renders a multi-object 3D scene (with toon/flat/gradient materials, lighting, and shadows) to valid PNG images on Windows without opening any window or calling any external 3D application, verified via automated render tests.
@@ -69,21 +69,15 @@ Every phase below must satisfy all five Engineering Standards from `PROJECT_SPEC
 ---
 
 ## Phase 3 — Deterministic Animation & Motion Mathematics
-**Status:** `PENDING`
+**Status:** `DONE` (Verified: 33/33 pytest passing, `mypy --strict` 0 errors, `ruff` 0 errors, 6-frame contact sheet visually verified, deterministic PNG sequence verified at ~37.7 ms/frame on Intel UHD 730)
 
 ### Scope
-- Implement `hce.animation`: `Timeline`, `AnimationClip`, `PropertyTrack`, `Keyframe`, interpolation (`step`, `linear`, `bezier`, `catmull_rom`, `slerp`), clip sequencing/blending, and pure `evaluate(scene, t) -> EvaluatedScene`.
-- Implement `hce.motion`: reusable motion utilities & modifiers covering the traditional animation principles:
-  - Ease In / Ease Out & acceleration/deceleration profiles
-  - Arc-based 3D movement
-  - Anticipation & overshoot
-  - Analytic & fixed-substep Spring-Damper follow-through
-  - Overlapping action (hierarchical parent-child delay)
-  - Volume-preserving Squash & Stretch
-  - Procedural oscillation & secondary motion
-  - Timing / posterize-time ("on 2s")
-- Implement multi-keyframe **Contact Sheet Preview** (`hce preview --contact-sheet`) for AI Agent visual inspection.
-- Implement deterministic PNG image-sequence rendering (`hce render`).
+- [x] `hce.motion`: 22 named easing curves, exact `cubic_bezier`, `accel_decel_profile`, 3D `arc` & `catmull_rom` paths, quaternion `slerp`, `anticipation`, closed-form & fixed-substep (`240 Hz`) `spring_damper`, volume-preserving `squash_stretch`, `oscillation`, `overlap_delay`, and `posterize_time`.
+- [x] `hce.animation` & `hce.scene`: versioned animation schema (`AnimationClipSpec`, `PropertyTrackSpec`, `KeyframeSpec`, 6 `MotionModifierSpec`s), pure deterministic `evaluate_scene_animations(spec, time)` supporting object & camera tracks, clip sequencing, looping, and `override`/`additive` blending.
+- [x] `hce.renderer.preview.render_contact_sheet`: multi-keyframe labeled grid preview for AI Agent visual feedback loops.
+- [x] `hce.export.sequence.render_image_sequence`: deterministic zero-padded PNG sequence exporter reusing a single GPU context.
+- [x] Extended `SceneBuilder` (`animate_object`, `animate_camera`, `add_animation_clip`) and `hce` CLI (`animate add/list`, `eval`, `preview --contact-sheet`, `render`).
+- [x] Automated tests (`tests/test_motion_math.py`, `tests/test_animation_system.py`), docs (`docs/api/phase3-animation.md`), and showcase (`examples/phase3_bouncing_totem.py`).
 
 ### Acceptance Criteria
 - An AI Agent can author an animated scene using keyframes and motion modifiers, generate a contact sheet preview, and render a deterministic PNG image sequence where re-evaluating arbitrary timestamps yields bit-identical states and frames.
@@ -91,14 +85,15 @@ Every phase below must satisfy all five Engineering Standards from `PROJECT_SPEC
 ---
 
 ## Phase 4 — Hybrid 2D/3D Composition & Stylized Line-Art
-**Status:** `PENDING`
+**Status:** `DONE` (Verified across D3D12 & Vulkan on Intel UHD 730: 38/38 pytest passing, `mypy --strict` 0 errors, `ruff` 0 errors, full hybrid 2D/3D + Grease Pencil + ink line-art showcase visually verified)
 
 ### Scope
-- Install `pycairo` and verify Windows wheel operation.
-- Implement Pass 3 **Stylized Line-Art**: screen-space depth/normal/object-ID edge detection WGSL pass + optional per-object inverted-hull outlines.
-- Implement world-space 2D in `hce.hybrid2d`: 2D sprites/billboards, 3D image planes, and Grease Pencil-inspired 3D vector strokes rendered as camera-facing depth-tested ribbons.
-- Implement screen-space 2D composition layers (`background_2d`, `foreground_2d`) via `pycairo` (vector paths, strokes, shapes, overlays, typography) with linear premultiplied alpha compositing in Pass 4.
-- Extend schema, Python API, and CLI for 2D layers, sprites, and line-art controls.
+- [x] Verified `pycairo 1.29.2` static Windows wheel and `rgba16float` MSAA 4× MRT G-buffer support.
+- [x] Pass 3 **Stylized Line-Art (WGSL)**: fullscreen screen-space depth/normal/object-ID edge detection + optional per-object inverted-hull contours (`LineArtConfig`, per-object `outline_enabled`).
+- [x] World-space 2D in `hce.hybrid2d`: `ImagePlaneGeometry`, camera-facing `SpriteGeometry` (`spherical`/`cylindrical` billboards with alpha cutout), and Grease Pencil-inspired `Stroke3DGeometry` (parallel-transport depth-tested 3D vector strokes).
+- [x] Screen-space 2D composition layers (`Layer2DSpec` / `pycairo`): `background` and `foreground` vector layers (`line`, `rect`, `circle`, `text`, `image`) composited with exact premultiplied Porter-Duff `source-over` blending.
+- [x] Extended `SceneBuilder` (`add_image_plane`, `add_sprite`, `add_stroke_3d`, `set_line_art`, `add_2d_layer`) and `hce` CLI (`object add --type image_plane|sprite|stroke_3d`, `style line-art`, `layer2d add/list`).
+- [x] Automated tests (`tests/test_hybrid2d.py`), docs (`docs/api/phase4-hybrid2d.md`), and showcase (`examples/phase4_hybrid_scene.py`).
 
 ### Acceptance Criteria
 - A single headlessly rendered scene combines stylized 3D objects with crisp ink outlines, depth-tested world-space 2D sprites/strokes, and anti-aliased 2D vector overlays without alpha fringing.
@@ -106,14 +101,15 @@ Every phase below must satisfy all five Engineering Standards from `PROJECT_SPEC
 ---
 
 ## Phase 5 — Cinematic Output & Video Export
-**Status:** `PENDING`
+**Status:** `DONE` (Verified: 42/42 pytest passing, `mypy --strict` 0 errors, `ruff` 0 errors; full 5-second 1920×1080 @ 30fps multi-shot Hybrid 2D/3D MP4 exported in **116.58s** on Intel UHD 730 D3D12 — well under the < 5 minutes target!)
 
 ### Scope
-- Implement cinematic camera choreography: camera rail/arc paths, damped look-at targets, FOV animation, staging framing helpers, and multi-shot scene sequencing.
-- Implement Pass 4 basic post-processing: sRGB/color grading controls, optional stylized bloom/glow accent pass, vignette.
-- Implement `hce.export.video`: streaming raw RGBA frames directly to `FFmpeg` `stdin` to export H.264 `.mp4` (plus configurable codec/CRF/resolution/FPS), alongside optional PNG sequence retention.
-- Benchmark a full 5-second hybrid 2D/3D animated scene (1080p @ 30fps and 60fps) on local **Intel UHD Graphics 730** (and document AMD Radeon verification steps) to confirm completion well under the **< 5 minutes** target.
-- Author end-to-end AI Agent documentation, JSON Schema reference, and complete runnable example projects in `examples/`.
+- [x] `hce.renderer.choreography`: cinematic camera choreography (`create_orbit_camera_clip`, `create_dolly_camera_clip`, `compute_framing_camera`) and multi-shot sequencing (`ShotSpec`, `resolve_active_shot` with `cut` and `fade_black` transitions).
+- [x] `hce.renderer.postprocess`: deterministic stylized post-processing (`PostProcessConfig`: quarter-res bloom/glow, exposure, contrast, saturation, RGB tint, cached radial vignette, fade-to-black).
+- [x] `hce.export.video`: zero-temp-file streaming `FFmpeg` MP4 exporter (`libx264`, `yuv420p`, `+faststart`, optional `--keep-frames`, `ffprobe` metadata verification).
+- [x] Performance optimizations: GPU offscreen/shadow/texture target reuse, cached static `pycairo` 2D layers, exact `uint16` premultiplied compositor, and cached vignette mask (slashing 1080p 5s export from 204s down to **116.58s** on Intel UHD 730).
+- [x] Extended `SceneBuilder` (`orbit_camera`, `dolly_camera`, `add_shot`, `set_post_process`) and `hce` CLI (`shot add/list`, `style post-process`, `export`).
+- [x] End-to-end tests (`tests/test_cinematic_export.py`), AI Agent Quickstart (`docs/ai-agent-quickstart.md`), Phase 5 docs (`docs/api/phase5-cinematic-export.md`), and complete 5-second 1080p showcase (`examples/phase5_cinematic_short.py`).
 
 ### Acceptance Criteria
 - An AI Agent can author a complete multi-shot 5-second stylized hybrid 2D/3D animation from a programmatic spec or Python script, inspect it via contact-sheet preview, and export a final `.mp4` video headlessly in under 5 minutes.

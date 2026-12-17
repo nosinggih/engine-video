@@ -1,0 +1,637 @@
+schema_version: '1.0'
+name: hybrid_2d_3d_totem
+description: Phase 4 Hybrid 2D/3D showcase with stylized line-art and Grease Pencil
+fps: 30
+duration: 5.0
+resolution:
+- 960
+- 540
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: island_pad
+  name: island_pad
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.225
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 2.3
+    radius_bottom: 1.8
+    height: 0.45
+    segments: 12
+    capped: true
+    flat_shaded: true
+  material_id: island_grad
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: totem_body
+  name: totem_body
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 1.12
+    - 0.0
+    rotation:
+    - 0.0
+    - 22.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 1.35
+    height: 1.35
+    depth: 1.35
+  material_id: coral_toon
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: totem_crown
+  name: totem_crown
+  parent_id: totem_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 1.25
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.76
+    height: 1.15
+    segments: 8
+    capped: true
+    flat_shaded: true
+  material_id: gold_toon
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: gp_energy_ribbon
+  name: gp_energy_ribbon
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.65
+      - 0.35
+      - 0.0
+    - - 1.6270159190835471
+      - 0.4068160373521558
+      - 0.2744434350621645
+    - - 1.558704001153066
+      - 0.46363207470431167
+      - 0.5412410154352889
+    - - 1.4469673815410078
+      - 0.5204481120564675
+      - 0.7929598960580282
+    - - 1.2949189857097905
+      - 0.5772641494086233
+      - 1.022587316784404
+    - - 1.106794804729719
+      - 0.6340801867607792
+      - 1.2237259743191298
+    - - 0.8878358827195649
+      - 0.690896224112935
+      - 1.390772247837715
+    - - 0.6441423040197668
+      - 0.7477122614650908
+      - 1.5190723130161072
+    - - 0.3825032479414219
+      - 0.8045282988172466
+      - 1.6050517952123113
+    - - 0.11020784567945069
+      - 0.8613443361694025
+      - 1.6463153497282026
+    - - -0.16515789117976187
+      - 0.9181603735215583
+      - 1.6417133948960316
+    - - -0.4359224130876216
+      - 0.9749764108737141
+      - 1.5913741388397213
+    - - -0.6945423580067526
+      - 1.03179244822587
+      - 1.4967000076616623
+    - - -0.9338127056454817
+      - 1.0886084855780258
+      - 1.3603285745639047
+    - - -1.1470675056631592
+      - 1.1454245229301816
+      - 1.1860590783985838
+    - - -1.3283655876604787
+      - 1.2022405602823376
+      - 0.9787465788034362
+    - - -1.4726560791688037
+      - 1.2590565976344932
+      - 0.7441666967065684
+    - - -1.5759191203914051
+      - 1.3158726349866492
+      - 0.4888547084612968
+    - - -1.635277855455387
+      - 1.3726886723388052
+      - 0.21992347636673537
+    - - -1.64907858015492
+      - 1.4295047096909608
+      - -0.055134712062662496
+    - - -1.6169368133103683
+      - 1.4863207470431168
+      - -0.32865687542132876
+    - - -1.5397480082186443
+      - 1.5431367843952724
+      - -0.5930228251818958
+    - - -1.4196626057792303
+      - 1.5999528217474284
+      - -0.8408674602766631
+    - - -1.2600261243030983
+      - 1.656768859099584
+      - -1.0652859550720233
+    - - -1.0652859550720242
+      - 1.71358489645174
+      - -1.2600261243030975
+    - - -0.8408674602766643
+      - 1.770400933803896
+      - -1.4196626057792296
+    - - -0.593022825181897
+      - 1.8272169711560515
+      - -1.5397480082186439
+    - - -0.32865687542133065
+      - 1.8840330085082075
+      - -1.6169368133103679
+    - - -0.055134712062664466
+      - 1.940849045860363
+      - -1.64907858015492
+    - - 0.21992347636673487
+      - 1.9976650832125191
+      - -1.635277855455387
+    - - 0.4888547084612956
+      - 2.054481120564675
+      - -1.5759191203914056
+    - - 0.7441666967065673
+      - 2.1112971579168307
+      - -1.4726560791688044
+    - - 0.9787465788034353
+      - 2.1681131952689867
+      - -1.3283655876604794
+    - - 1.1860590783985825
+      - 2.2249292326211423
+      - -1.1470675056631607
+    - - 1.3603285745639038
+      - 2.2817452699732983
+      - -0.9338127056454834
+    - - 1.4967000076616614
+      - 2.338561307325454
+      - -0.6945423580067542
+    - - 1.5913741388397211
+      - 2.3953773446776103
+      - -0.4359224130876224
+    - - 1.6417133948960316
+      - 2.452193382029766
+      - -0.1651578911797631
+    - - 1.6463153497282026
+      - 2.509009419381922
+      - 0.11020784567944945
+    - - 1.6050517952123116
+      - 2.5658254567340775
+      - 0.3825032479414203
+    - - 1.519072313016108
+      - 2.6226414940862335
+      - 0.6441423040197649
+    - - 1.390772247837716
+      - 2.679457531438389
+      - 0.8878358827195633
+    - - 1.2237259743191302
+      - 2.736273568790545
+      - 1.106794804729718
+    - - 1.0225873167844046
+      - 2.793089606142701
+      - 1.29491898570979
+    - - 0.7929598960580292
+      - 2.8499056434948566
+      - 1.4469673815410073
+    - - 0.5412410154352904
+      - 2.9067216808470127
+      - 1.5587040011530655
+    - - 0.27444343506216623
+      - 2.9635377181991682
+      - 1.6270159190835467
+    - - 5.051668046482832e-16
+      - 3.0203537555513242
+      - 1.65
+    width: 0.09
+    closed: false
+    radial_segments: 8
+  material_id: stroke_cyan
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: spark_star_right
+  name: spark_star_right
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.9
+    - 2.35
+    - 0.6
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 0.95
+    height: 0.95
+    billboard: spherical
+  material_id: star_sprite_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: spark_star_left
+  name: spark_star_left
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -1.85
+    - 1.85
+    - 0.4
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 0.65
+    height: 0.65
+    billboard: spherical
+  material_id: star_sprite_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+materials:
+- id: island_grad
+  name: island_grad
+  style: gradient
+  base_color:
+  - 0.14
+  - 0.34
+  - 0.48
+  - 1.0
+  secondary_color:
+  - 0.35
+  - 0.85
+  - 0.82
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: coral_toon
+  name: coral_toon
+  style: toon
+  base_color:
+  - 0.97
+  - 0.44
+  - 0.3
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.88
+  - 0.72
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: gold_toon
+  name: gold_toon
+  style: toon
+  base_color:
+  - 0.99
+  - 0.8
+  - 0.24
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: stroke_cyan
+  name: stroke_cyan
+  style: flat
+  base_color:
+  - 0.35
+  - 0.96
+  - 1.0
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: star_sprite_mat
+  name: star_sprite_mat
+  style: flat
+  base_color:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: E:\APLIKASI\engine\renders\phase4_star_sprite.png
+cameras:
+- id: main
+  name: main
+  projection: perspective
+  position:
+  - 4.5
+  - 3.2
+  - 6.2
+  target:
+  - 0.0
+  - 1.35
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 42.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+lights:
+- id: sun
+  name: sun
+  type: directional
+  color:
+  - 1.0
+  - 0.98
+  - 0.94
+  - 1.0
+  intensity: 1.2
+  direction:
+  - -0.7
+  - -1.0
+  - 0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: sky
+  name: sky
+  type: ambient
+  color:
+  - 0.65
+  - 0.78
+  - 0.96
+  - 1.0
+  intensity: 0.4
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+animations: []
+layers_2d:
+- id: bg_graphic_sky
+  name: bg_graphic_sky
+  placement: background
+  visible: true
+  opacity: 1.0
+  elements:
+  - type: rect
+    x: 0.0
+    y: 0.0
+    width: 1.0
+    height: 1.0
+    corner_radius: 0.0
+    fill_color:
+    - 0.09
+    - 0.11
+    - 0.18
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.58
+    width: 1.0
+    height: 0.42
+    corner_radius: 0.0
+    fill_color:
+    - 0.13
+    - 0.16
+    - 0.25
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.5
+    cy: 0.42
+    radius: 0.33
+    fill_color:
+    - 0.98
+    - 0.56
+    - 0.34
+    - 0.92
+    stroke_color:
+    - 1.0
+    - 0.88
+    - 0.62
+    - 0.9
+    stroke_width: 0.008
+  - type: circle
+    cx: 0.5
+    cy: 0.42
+    radius: 0.41
+    fill_color: null
+    stroke_color:
+    - 0.35
+    - 0.9
+    - 0.95
+    - 0.35
+    stroke_width: 0.004
+  - type: line
+    points:
+    - - 0.0
+      - 0.58
+    - - 1.0
+      - 0.58
+    color:
+    - 0.35
+    - 0.9
+    - 0.95
+    - 0.55
+    stroke_width: 0.004
+    closed: false
+    fill_color: null
+    line_cap: round
+    line_join: round
+    dash: null
+- id: fg_cinematic_hud
+  name: fg_cinematic_hud
+  placement: foreground
+  visible: true
+  opacity: 1.0
+  elements:
+  - type: rect
+    x: 0.0
+    y: 0.0
+    width: 1.0
+    height: 0.085
+    corner_radius: 0.0
+    fill_color:
+    - 0.04
+    - 0.05
+    - 0.08
+    - 0.92
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.915
+    width: 1.0
+    height: 0.085
+    corner_radius: 0.0
+    fill_color:
+    - 0.04
+    - 0.05
+    - 0.08
+    - 0.92
+    stroke_color: null
+    stroke_width: 0.0
+  - type: line
+    points:
+    - - 0.03
+      - 0.14
+    - - 0.03
+      - 0.11
+    - - 0.08
+      - 0.11
+    color:
+    - 0.35
+    - 0.96
+    - 1.0
+    - 0.85
+    stroke_width: 0.004
+    closed: false
+    fill_color: null
+    line_cap: round
+    line_join: round
+    dash: null
+  - type: line
+    points:
+    - - 0.97
+      - 0.86
+    - - 0.97
+      - 0.89
+    - - 0.92
+      - 0.89
+    color:
+    - 0.35
+    - 0.96
+    - 1.0
+    - 0.85
+    stroke_width: 0.004
+    closed: false
+    fill_color: null
+    line_cap: round
+    line_join: round
+    dash: null
+  - type: text
+    text: HYBRID CINEMATIC ENGINE // 2D + 3D LINE-ART
+    x: 0.04
+    y: 0.058
+    font_size: 0.032
+    font_family: Sans
+    bold: true
+    color:
+    - 0.94
+    - 0.97
+    - 1.0
+    - 1.0
+    align: left
+    shadow_color: null
+  - type: text
+    text: PHASE 04 VERIFIED
+    x: 0.96
+    y: 0.968
+    font_size: 0.028
+    font_family: Sans
+    bold: true
+    color:
+    - 0.35
+    - 0.96
+    - 1.0
+    - 0.95
+    align: right
+    shadow_color: null
+line_art:
+  enabled: true
+  color:
+  - 0.05
+  - 0.06
+  - 0.1
+  - 1.0
+  thickness: 1.8
+  depth_threshold: 0.05
+  normal_threshold: 0.4
+  use_inverted_hull: false
+  hull_width: 0.025
+active_camera_id: main
+metadata: {}

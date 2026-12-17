@@ -1,6 +1,6 @@
 # ADR-0003: Versioned Scene Specification, CLI, Python API, and AI Preview Loop
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 - **Decision Makers:** Lead Architect & Project Owner
 

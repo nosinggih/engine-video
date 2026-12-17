@@ -26,6 +26,7 @@ dev = [
     "pytest>=8.3",
     "mypy>=1.14",
     "ruff>=0.9",
+    "types-PyYAML>=6.0",
 ]
 
 [project.scripts]
@@ -44,6 +45,10 @@ strict = true
 warn_unused_configs = true
 mypy_path = "src"
 
+[[tool.mypy.overrides]]
+module = ["wgpu"]
+ignore_missing_imports = true
+
 [tool.ruff]
 target-version = "py313"
 line-length = 100
@@ -51,3 +56,7 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/hce/cli/*.py" = ["B008"]
+"src/hce/renderer/shaders.py" = ["E501"]

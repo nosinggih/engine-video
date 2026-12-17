@@ -1,6 +1,6 @@
 # ADR-0002: Graphics Abstraction Layer (`wgpu`) and Headless Offscreen Rendering
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 - **Decision Makers:** Lead Architect & Project Owner
 

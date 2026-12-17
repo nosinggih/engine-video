@@ -4,7 +4,7 @@ An independent, AI-first, headless 3D and hybrid 2D/3D animation engine designed
 
 ## Project Status
 
-**Current Phase:** Phase 0 — Technical Research and Architecture (Complete / Awaiting Approval for Phase 1)
+**Current Phase:** **MVP Complete (Phases 0–5 All Verified)** — 42/42 tests passing, `mypy --strict` 0 errors, `ruff` 0 errors, 5s 1080p @ 30fps Hybrid 2D/3D MP4 benchmarked at **116.58s** on Intel UHD Graphics 730 (D3D12)
 
 ## Core Capabilities (Planned MVP)
 
@@ -40,9 +40,11 @@ e:\APLIKASI\engine\
 ## Documentation Index
 
 - [Project Specification](PROJECT_SPEC.md)
+- [AI Agent Quickstart Guide](docs/ai-agent-quickstart.md)
 - [Architecture Overview](docs/architecture/overview.md)
 - [Technology Decisions & Alternatives](docs/architecture/technology-decisions.md)
 - [Rendering & Hybrid 2D/3D Pipeline](docs/architecture/rendering-pipeline.md)
 - [Animation & Motion Mathematics](docs/architecture/animation-system.md)
 - [Development Roadmap](docs/roadmap.md)
 - [Architecture Decision Records (ADRs)](docs/adr/README.md)
+- Phase API & CLI Guides: [Phase 1](docs/api/phase1-core-runtime.md) · [Phase 2](docs/api/phase2-rendering.md) · [Phase 3](docs/api/phase3-animation.md) · [Phase 4](docs/api/phase4-hybrid2d.md) · [Phase 5](docs/api/phase5-cinematic-export.md)

@@ -1,6 +1,6 @@
 # ADR-0001: Primary Programming Language and Runtime Environment
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 - **Decision Makers:** Lead Architect & Project Owner
 

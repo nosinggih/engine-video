@@ -1,6 +1,6 @@
 # ADR-0005: Deterministic Timestamp Animation and 12-Principles Motion Math
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 - **Decision Makers:** Lead Architect & Project Owner
 

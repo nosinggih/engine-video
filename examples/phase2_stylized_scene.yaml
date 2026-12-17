@@ -1,0 +1,394 @@
+schema_version: '1.0'
+name: stylized_island
+description: Phase 2 headless stylized toon, gradient, flat, and shadow showcase
+fps: 30
+duration: 5.0
+resolution:
+- 960
+- 540
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: floor
+  name: floor
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 18.0
+    depth: 18.0
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: ground_flat
+  tags: []
+  metadata: {}
+- id: stylized_terrain
+  name: stylized_terrain
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.36
+    - -3.5
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: procedural_wave
+    width: 10.0
+    depth: 6.0
+    subdivisions_x: 18
+    subdivisions_z: 12
+    amplitude: 0.28
+    frequency: 1.2
+    phase: 0.0
+    flat_shaded: true
+  material_id: wave_grad
+  tags: []
+  metadata: {}
+- id: totem
+  name: totem
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  tags: []
+  metadata: {}
+- id: base_ring
+  name: base_ring
+  parent_id: totem
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.25
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 1.15
+    radius_bottom: 1.35
+    height: 0.5
+    segments: 10
+    capped: true
+    flat_shaded: true
+  material_id: mint_grad
+  tags: []
+  metadata: {}
+- id: hero_block
+  name: hero_block
+  parent_id: base_ring
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.92
+    - 0.0
+    rotation:
+    - 0.0
+    - 28.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 1.35
+    height: 1.35
+    depth: 1.35
+  material_id: coral_toon
+  tags: []
+  metadata: {}
+- id: crown
+  name: crown
+  parent_id: hero_block
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 1.25
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.72
+    height: 1.15
+    segments: 8
+    capped: true
+    flat_shaded: true
+  material_id: gold_toon
+  tags: []
+  metadata: {}
+- id: left_obelisk
+  name: left_obelisk
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.4
+    - 1.2
+    - -0.6
+    rotation:
+    - 0.0
+    - 18.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.32
+    radius_bottom: 0.55
+    height: 2.4
+    segments: 6
+    capped: true
+    flat_shaded: true
+  material_id: mint_grad
+  tags: []
+  metadata: {}
+- id: floating_sphere
+  name: floating_sphere
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.1
+    - 1.25
+    - 0.8
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.68
+    segments: 18
+    rings: 12
+    flat_shaded: true
+  material_id: holo_orb
+  tags: []
+  metadata: {}
+materials:
+- id: ground_flat
+  name: ground_flat
+  style: flat
+  base_color:
+  - 0.24
+  - 0.28
+  - 0.38
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: wave_grad
+  name: wave_grad
+  style: gradient
+  base_color:
+  - 0.1
+  - 0.24
+  - 0.44
+  - 1.0
+  secondary_color:
+  - 0.18
+  - 0.72
+  - 0.76
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: coral_toon
+  name: coral_toon
+  style: toon
+  base_color:
+  - 0.96
+  - 0.44
+  - 0.3
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.85
+  - 0.65
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: gold_toon
+  name: gold_toon
+  style: toon
+  base_color:
+  - 0.98
+  - 0.78
+  - 0.26
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.96
+  - 0.78
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: mint_grad
+  name: mint_grad
+  style: gradient
+  base_color:
+  - 0.12
+  - 0.48
+  - 0.56
+  - 1.0
+  secondary_color:
+  - 0.45
+  - 0.95
+  - 0.82
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: holo_orb
+  name: holo_orb
+  style: toon
+  base_color:
+  - 0.32
+  - 0.88
+  - 1.0
+  - 1.0
+  secondary_color: null
+  opacity: 0.55
+  toon_steps: 2
+  texture_path: null
+cameras:
+- id: hero_cam
+  name: hero_cam
+  projection: perspective
+  position:
+  - 4.8
+  - 3.6
+  - 6.2
+  target:
+  - 0.0
+  - 1.1
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 42.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+lights:
+- id: sun_key
+  name: sun_key
+  type: directional
+  color:
+  - 1.0
+  - 0.96
+  - 0.88
+  - 1.0
+  intensity: 1.2
+  direction:
+  - -0.75
+  - -1.0
+  - 0.35
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: sky_ambient
+  name: sky_ambient
+  type: ambient
+  color:
+  - 0.55
+  - 0.72
+  - 0.95
+  - 1.0
+  intensity: 0.38
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: accent_point
+  name: accent_point
+  type: point
+  color:
+  - 0.35
+  - 0.9
+  - 1.0
+  - 1.0
+  intensity: 0.65
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 2.4
+  - 2.2
+  - 1.8
+  radius: 9.0
+  cast_shadows: true
+active_camera_id: hero_cam
+metadata: {}

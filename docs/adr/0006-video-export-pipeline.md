@@ -1,6 +1,6 @@
 # ADR-0006: Video Export Pipeline (PNG Sequences + FFmpeg Raw-Frame Pipe)
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 - **Decision Makers:** Lead Architect & Project Owner
 

@@ -1,0 +1,200 @@
+schema_version: '1.0'
+name: stylized_totem
+description: Phase 1 multi-object hierarchical stylized scene
+fps: 30
+duration: 5.0
+resolution:
+- 1280
+- 720
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: ground
+  name: ground
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 12.0
+    depth: 12.0
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: ground_flat
+  tags: []
+  metadata: {}
+- id: totem_root
+  name: totem_root
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 15.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  tags: []
+  metadata: {}
+- id: pedestal
+  name: pedestal
+  parent_id: totem_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.3
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.85
+    radius_bottom: 1.0
+    height: 0.6
+    segments: 12
+    capped: true
+    flat_shaded: true
+  material_id: toon_teal
+  tags: []
+  metadata: {}
+- id: core_block
+  name: core_block
+  parent_id: pedestal
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.8
+    - 0.0
+    rotation:
+    - 0.0
+    - 30.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.95
+    height: 0.95
+    depth: 0.95
+  material_id: toon_coral
+  tags: []
+  metadata: {}
+- id: spire
+  name: spire
+  parent_id: core_block
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.98
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.55
+    height: 1.0
+    segments: 8
+    capped: true
+    flat_shaded: true
+  material_id: toon_teal
+  tags: []
+  metadata: {}
+materials:
+- id: ground_flat
+  name: ground_flat
+  style: flat
+  base_color:
+  - 0.14
+  - 0.16
+  - 0.22
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: toon_coral
+  name: toon_coral
+  style: toon
+  base_color:
+  - 0.95
+  - 0.42
+  - 0.32
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: toon_teal
+  name: toon_teal
+  style: toon
+  base_color:
+  - 0.18
+  - 0.76
+  - 0.72
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+cameras:
+- id: main_cam
+  name: main_cam
+  projection: perspective
+  position:
+  - 0.0
+  - 2.8
+  - 6.5
+  target:
+  - 0.0
+  - 1.1
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 45.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+active_camera_id: main_cam
+metadata: {}

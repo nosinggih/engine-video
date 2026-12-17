@@ -1,0 +1,530 @@
+schema_version: '1.0'
+name: bouncing_totem
+description: 'Phase 3 showcase: anticipation, arc jump, squash & stretch, spring,
+  overlap'
+fps: 30
+duration: 3.0
+resolution:
+- 640
+- 360
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: floor
+  name: floor
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 18.0
+    depth: 18.0
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: floor_flat
+  tags: []
+  metadata: {}
+- id: start_pad
+  name: start_pad
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.4
+    - 0.125
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.95
+    radius_bottom: 1.05
+    height: 0.25
+    segments: 12
+    capped: true
+    flat_shaded: true
+  material_id: mint_grad
+  tags: []
+  metadata: {}
+- id: end_pad
+  name: end_pad
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.4
+    - 0.125
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.95
+    radius_bottom: 1.05
+    height: 0.25
+    segments: 12
+    capped: true
+    flat_shaded: true
+  material_id: mint_grad
+  tags: []
+  metadata: {}
+- id: hero_box
+  name: hero_box
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.4
+    - 0.75
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 1.0
+    height: 1.0
+    depth: 1.0
+  material_id: coral_toon
+  tags: []
+  metadata: {}
+- id: hero_crown
+  name: hero_crown
+  parent_id: hero_box
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.92
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.52
+    height: 0.85
+    segments: 8
+    capped: true
+    flat_shaded: true
+  material_id: gold_toon
+  tags: []
+  metadata: {}
+- id: companion_orb
+  name: companion_orb
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 1.8
+    - -1.8
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.45
+    segments: 24
+    rings: 16
+    flat_shaded: true
+  material_id: mint_grad
+  tags: []
+  metadata: {}
+materials:
+- id: floor_flat
+  name: floor_flat
+  style: flat
+  base_color:
+  - 0.24
+  - 0.28
+  - 0.38
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: coral_toon
+  name: coral_toon
+  style: toon
+  base_color:
+  - 0.96
+  - 0.44
+  - 0.3
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.88
+  - 0.68
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: gold_toon
+  name: gold_toon
+  style: toon
+  base_color:
+  - 0.98
+  - 0.78
+  - 0.25
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: mint_grad
+  name: mint_grad
+  style: gradient
+  base_color:
+  - 0.12
+  - 0.48
+  - 0.56
+  - 1.0
+  secondary_color:
+  - 0.45
+  - 0.95
+  - 0.82
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+cameras:
+- id: hero_cam
+  name: hero_cam
+  projection: perspective
+  position:
+  - 0.0
+  - 3.2
+  - 8.2
+  target:
+  - 0.0
+  - 1.2
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 42.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+lights:
+- id: sun
+  name: sun
+  type: directional
+  color:
+  - 1.0
+  - 0.98
+  - 0.94
+  - 1.0
+  intensity: 1.2
+  direction:
+  - -0.65
+  - -1.0
+  - 0.35
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: sky
+  name: sky
+  type: ambient
+  color:
+  - 0.62
+  - 0.75
+  - 0.95
+  - 1.0
+  intensity: 0.38
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+animations:
+- id: clip_hero_box_position_1
+  name: clip_hero_box_position_1
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: hero_box
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.45
+      value:
+      - -2.4
+      - 0.75
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.85
+      value:
+      - 2.4
+      - 0.75
+      - 0.0
+      interpolation: arc
+      easing: ease_in_out_cubic
+      bezier_handles: null
+      arc_height: 2.3
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: anticipation
+      duration: 0.3
+      strength: 0.55
+      action_time: null
+    - type: spring_follow_through
+      stiffness: 16.0
+      damping_ratio: 0.42
+      substep_hz: 240
+    - type: squash_stretch
+      intensity: 0.35
+      max_stretch: 1.45
+      preserve_volume: true
+- id: clip_hero_box_rotation_2
+  name: clip_hero_box_rotation_2
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: hero_box
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.45
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.85
+      value:
+      - 0.0
+      - 180.0
+      - -18.0
+      interpolation: slerp
+      easing: ease_in_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.45
+      value:
+      - 0.0
+      - 180.0
+      - 0.0
+      interpolation: slerp
+      easing: ease_out_back
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_hero_crown_rotation_3
+  name: clip_hero_crown_rotation_3
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: hero_crown
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.45
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.15
+      value:
+      - 0.0
+      - 0.0
+      - 22.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.95
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_out_back
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: overlap_delay
+      delay: 0.14
+- id: clip_companion_orb_position_4
+  name: clip_companion_orb_position_4
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: companion_orb
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 1.8
+      - -1.8
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: oscillation
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      amplitude: 0.45
+      frequency: 1.0
+      phase: 0.0
+      damping: 0.0
+- id: clip_cam_hero_cam_position_5
+  name: clip_cam_hero_cam_position_5
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: hero_cam
+    target_kind: camera
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -1.2
+      - 3.1
+      - 8.2
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.0
+      value:
+      - 1.4
+      - 3.4
+      - 7.8
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+active_camera_id: hero_cam
+metadata: {}

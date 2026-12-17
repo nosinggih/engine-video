@@ -1,0 +1,1431 @@
+schema_version: '1.0'
+name: hce_cinematic_short
+description: Complete 5-second 1080p multi-shot Hybrid 2D/3D cinematic animation
+fps: 30
+duration: 5.0
+resolution:
+- 1920
+- 1080
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: pad_left
+  name: pad_left
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.1
+    - 0.225
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 1.55
+    radius_bottom: 1.25
+    height: 0.45
+    segments: 12
+    capped: true
+    flat_shaded: true
+  material_id: island_grad
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pad_right
+  name: pad_right
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.1
+    - 0.225
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 1.85
+    radius_bottom: 1.45
+    height: 0.45
+    segments: 12
+    capped: true
+    flat_shaded: true
+  material_id: island_grad
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: hero_body
+  name: hero_body
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.1
+    - 1.025
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 1.15
+    height: 1.15
+    depth: 1.15
+  material_id: coral_toon
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: hero_crown
+  name: hero_crown
+  parent_id: hero_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 1.08
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.64
+    height: 1.0
+    segments: 8
+    capped: true
+    flat_shaded: true
+  material_id: gold_toon
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: energy_swirl
+  name: energy_swirl
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.1
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.75
+      - 0.35
+      - 0.0
+    - - 1.72562294448255
+      - 0.4068160373521558
+      - 0.2910763705204775
+    - - 1.6531709103138579
+      - 0.46363207470431167
+      - 0.5740435012192459
+    - - 1.5346623743616752
+      - 0.5204481120564675
+      - 0.8410180715766966
+    - - 1.3733989242376567
+      - 0.5772641494086233
+      - 1.0845623056804286
+    - - 1.1738732777436414
+      - 0.6340801867607792
+      - 1.2978911848839256
+    - - 0.9416441180359023
+      - 0.690896224112935
+      - 1.4750614749793947
+    - - 0.6831812315361163
+      - 0.7477122614650908
+      - 1.6111373016837502
+    - - 0.40568526296817475
+      - 0.8045282988172466
+      - 1.702327661588815
+    - - 0.11688710905396286
+      - 0.8613443361694025
+      - 1.746092037590518
+    - - -0.17516746034217168
+      - 0.9181603735215583
+      - 1.7412111764048823
+    - - -0.4623419532747502
+      - 0.9749764108737141
+      - 1.687821056345159
+    - - -0.736635834249586
+      - 1.03179244822587
+      - 1.5874090990350964
+    - - -0.9904074150785412
+      - 1.0886084855780258
+      - 1.4427727305980806
+    - - -1.2165867484306234
+      - 1.1454245229301816
+      - 1.2579414467863768
+    - - -1.408872592973235
+      - 1.2022405602823376
+      - 1.0380645532763717
+    - - -1.561907962754792
+      - 1.2590565976344932
+      - 0.7892677086281787
+    - - -1.6714293701120966
+      - 1.3158726349866492
+      - 0.5184822665498603
+    - - -1.734385604270865
+      - 1.3726886723388052
+      - 0.2332521719041133
+    - - -1.7490227365279456
+      - 1.4295047096909608
+      - -0.058476209763429925
+    - - -1.714932983814027
+      - 1.4863207470431168
+      - -0.34857547393171234
+    - - -1.6330660693228047
+      - 1.5431367843952724
+      - -0.6289636024656471
+    - - -1.5057027637052443
+      - 1.5999528217474284
+      - -0.891829124535855
+    - - -1.3363913439578317
+      - 1.656768859099584
+      - -1.1298487402279034
+    - - -1.1298487402279045
+      - 1.71358489645174
+      - -1.3363913439578308
+    - - -0.891829124535856
+      - 1.770400933803896
+      - -1.5057027637052436
+    - - -0.6289636024656484
+      - 1.8272169711560515
+      - -1.6330660693228043
+    - - -0.3485754739317144
+      - 1.8840330085082075
+      - -1.7149329838140266
+    - - -0.05847620976343201
+      - 1.940849045860363
+      - -1.7490227365279456
+    - - 0.23325217190411274
+      - 1.9976650832125191
+      - -1.7343856042708652
+    - - 0.518482266549859
+      - 2.054481120564675
+      - -1.671429370112097
+    - - 0.7892677086281775
+      - 2.1112971579168307
+      - -1.5619079627547925
+    - - 1.0380645532763708
+      - 2.1681131952689867
+      - -1.4088725929732357
+    - - 1.2579414467863754
+      - 2.2249292326211423
+      - -1.216586748430625
+    - - 1.4427727305980798
+      - 2.2817452699732983
+      - -0.9904074150785429
+    - - 1.5874090990350955
+      - 2.338561307325454
+      - -0.7366358342495879
+    - - 1.6878210563451588
+      - 2.3953773446776103
+      - -0.462341953274751
+    - - 1.741211176404882
+      - 2.452193382029766
+      - -0.17516746034217298
+    - - 1.746092037590518
+      - 2.509009419381922
+      - 0.11688710905396155
+    - - 1.7023276615888154
+      - 2.5658254567340775
+      - 0.4056852629681731
+    - - 1.611137301683751
+      - 2.6226414940862335
+      - 0.6831812315361143
+    - - 1.475061474979396
+      - 2.679457531438389
+      - 0.9416441180359005
+    - - 1.297891184883926
+      - 2.736273568790545
+      - 1.1738732777436405
+    - - 1.0845623056804292
+      - 2.793089606142701
+      - 1.373398924237656
+    - - 0.8410180715766977
+      - 2.8499056434948566
+      - 1.5346623743616745
+    - - 0.5740435012192473
+      - 2.9067216808470127
+      - 1.6531709103138574
+    - - 0.29107637052047935
+      - 2.9635377181991682
+      - 1.7256229444825495
+    - - 5.357829746269671e-16
+      - 3.0203537555513242
+      - 1.75
+    width: 0.085
+    closed: false
+    radial_segments: 8
+  material_id: ribbon_cyan
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: star_right
+  name: star_right
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 3.6
+    - 2.35
+    - 0.5
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 0.85
+    height: 0.85
+    billboard: spherical
+  material_id: star_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: star_left
+  name: star_left
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.2
+    - 2.0
+    - -0.4
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 0.65
+    height: 0.65
+    billboard: spherical
+  material_id: star_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+materials:
+- id: island_grad
+  name: island_grad
+  style: gradient
+  base_color:
+  - 0.12
+  - 0.34
+  - 0.48
+  - 1.0
+  secondary_color:
+  - 0.35
+  - 0.88
+  - 0.84
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: coral_toon
+  name: coral_toon
+  style: toon
+  base_color:
+  - 0.97
+  - 0.44
+  - 0.3
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.9
+  - 0.72
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: gold_toon
+  name: gold_toon
+  style: toon
+  base_color:
+  - 0.99
+  - 0.8
+  - 0.24
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: ribbon_cyan
+  name: ribbon_cyan
+  style: flat
+  base_color:
+  - 0.4
+  - 0.97
+  - 1.0
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: star_mat
+  name: star_mat
+  style: flat
+  base_color:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: E:\APLIKASI\engine\renders\phase5_star_sprite.png
+cameras:
+- id: cam_wide
+  name: cam_wide
+  projection: perspective
+  position:
+  - 0.0
+  - 3.6
+  - 8.6
+  target:
+  - 0.0
+  - 1.2
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 42.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+- id: cam_hero
+  name: cam_hero
+  projection: perspective
+  position:
+  - 4.8
+  - 2.5
+  - 5.2
+  target:
+  - 2.0
+  - 1.3
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 38.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+lights:
+- id: sun
+  name: sun
+  type: directional
+  color:
+  - 1.0
+  - 0.98
+  - 0.94
+  - 1.0
+  intensity: 1.2
+  direction:
+  - -0.65
+  - -1.0
+  - 0.38
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: sky
+  name: sky
+  type: ambient
+  color:
+  - 0.62
+  - 0.78
+  - 0.96
+  - 1.0
+  intensity: 0.4
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+animations:
+- id: clip_hero_body_position_1
+  name: clip_hero_body_position_1
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: hero_body
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.55
+      value:
+      - -2.1
+      - 1.025
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.05
+      value:
+      - 2.1
+      - 1.025
+      - 0.0
+      interpolation: arc
+      easing: ease_in_out_cubic
+      bezier_handles: null
+      arc_height: 2.5
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: anticipation
+      duration: 0.35
+      strength: 0.6
+      action_time: null
+    - type: spring_follow_through
+      stiffness: 16.0
+      damping_ratio: 0.42
+      substep_hz: 240
+    - type: squash_stretch
+      intensity: 0.35
+      max_stretch: 1.45
+      preserve_volume: true
+- id: clip_hero_body_rotation_2
+  name: clip_hero_body_rotation_2
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: hero_body
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.55
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.05
+      value:
+      - 0.0
+      - 180.0
+      - -16.0
+      interpolation: slerp
+      easing: ease_in_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.75
+      value:
+      - 0.0
+      - 210.0
+      - 0.0
+      interpolation: slerp
+      easing: ease_out_back
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 4.8
+      value:
+      - 0.0
+      - 390.0
+      - 0.0
+      interpolation: slerp
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_hero_crown_rotation_3
+  name: clip_hero_crown_rotation_3
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: hero_crown
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.55
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.35
+      value:
+      - 0.0
+      - 0.0
+      - 24.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.25
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_out_back
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: overlap_delay
+      delay: 0.14
+- id: clip_energy_swirl_rotation_4
+  name: clip_energy_swirl_rotation_4
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: energy_swirl
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 360.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_star_right_position_5
+  name: clip_star_right_position_5
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: star_right
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 3.6
+      - 2.35
+      - 0.5
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: oscillation
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      amplitude: 0.35
+      frequency: 0.8
+      phase: 0.0
+      damping: 0.0
+- id: orbit_cam_wide
+  name: orbit_cam_wide
+  start_time: 0.0
+  end_time: 2.6
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cam_wide
+    target_kind: camera
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -2.5957427527495582
+      - 3.4
+      - 7.98887473687929
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.10833333333333334
+      value:
+      - -2.5742618958750034
+      - 3.401711027725238
+      - 7.9958223899387635
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.21666666666666667
+      value:
+      - -2.5100770168440607
+      - 3.4068148347421863
+      - 8.016203176661081
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.325
+      value:
+      - -2.40397322171639
+      - 3.4152240934977427
+      - 8.048659065289728
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.43333333333333335
+      value:
+      - -2.2572965327134256
+      - 3.426794919243112
+      - 8.091020477257485
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.5416666666666667
+      value:
+      - -2.0720014437484324
+      - 3.441329331941753
+      - 8.140442863696325
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.65
+      value:
+      - -1.850701333617884
+      - 3.4585786437626904
+      - 8.193589236332572
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.7583333333333334
+      value:
+      - -1.5967083837270974
+      - 3.4782477141982557
+      - 8.246849236971391
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.8666666666666667
+      value:
+      - -1.3140495063379396
+      - 3.5
+      - 8.296582060999157
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 0.9750000000000001
+      value:
+      - -1.007446798446814
+      - 3.5234633135269817
+      - 8.339367538866439
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.0833333333333335
+      value:
+      - -0.6822550140453194
+      - 3.5482361909794955
+      - 8.372247493702634
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.1916666666666667
+      value:
+      - -0.34435398258559763
+      - 3.5738947615559895
+      - 8.392938718629932
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.3
+      value:
+      - -5.208550290359557e-16
+      - 3.5999999999999996
+      - 8.4
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.4083333333333332
+      value:
+      - 0.3443539825855966
+      - 3.6261052384440102
+      - 8.392938718629932
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.5166666666666668
+      value:
+      - 0.6822550140453192
+      - 3.651763809020504
+      - 8.372247493702634
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.625
+      value:
+      - 1.0074467984468136
+      - 3.6765366864730176
+      - 8.339367538866439
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.7333333333333334
+      value:
+      - 1.314049506337939
+      - 3.6999999999999997
+      - 8.296582060999157
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.8416666666666668
+      value:
+      - 1.5967083837270977
+      - 3.721752285801744
+      - 8.246849236971391
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.9500000000000002
+      value:
+      - 1.850701333617884
+      - 3.7414213562373093
+      - 8.193589236332572
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.058333333333333
+      value:
+      - 2.0720014437484315
+      - 3.758670668058247
+      - 8.140442863696325
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.166666666666667
+      value:
+      - 2.2572965327134256
+      - 3.7732050807568878
+      - 8.091020477257485
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.275
+      value:
+      - 2.4039732217163903
+      - 3.784775906502257
+      - 8.048659065289728
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.3833333333333333
+      value:
+      - 2.5100770168440607
+      - 3.7931851652578135
+      - 8.016203176661081
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.4916666666666667
+      value:
+      - 2.574261895875004
+      - 3.798288972274762
+      - 7.9958223899387635
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.6
+      value:
+      - 2.5957427527495582
+      - 3.8
+      - 7.98887473687929
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+  - target_id: cam_wide
+    target_kind: camera
+    property: target
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 1.2
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.6
+      value:
+      - 0.0
+      - 1.2
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: dolly_cam_hero
+  name: dolly_cam_hero
+  start_time: 2.5
+  end_time: 5.0
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cam_hero
+    target_kind: camera
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 5.2
+      - 2.7
+      - 5.2
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.5
+      value:
+      - 4.0
+      - 2.2
+      - 3.8
+      interpolation: linear
+      easing: ease_in_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+  - target_id: cam_hero
+    target_kind: camera
+    property: target
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 2.1
+      - 1.35
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.5
+      value:
+      - 2.1
+      - 1.45
+      - 0.0
+      interpolation: linear
+      easing: ease_in_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+  - target_id: cam_hero
+    target_kind: camera
+    property: fov_deg
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value: 42.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.5
+      value: 36.0
+      interpolation: linear
+      easing: ease_in_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+layers_2d:
+- id: bg_sky
+  name: bg_sky
+  placement: background
+  visible: true
+  opacity: 1.0
+  elements:
+  - type: rect
+    x: 0.0
+    y: 0.0
+    width: 1.0
+    height: 1.0
+    corner_radius: 0.0
+    fill_color:
+    - 0.08
+    - 0.1
+    - 0.17
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.6
+    width: 1.0
+    height: 0.4
+    corner_radius: 0.0
+    fill_color:
+    - 0.12
+    - 0.15
+    - 0.24
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.5
+    cy: 0.43
+    radius: 0.32
+    fill_color:
+    - 0.98
+    - 0.56
+    - 0.34
+    - 0.92
+    stroke_color:
+    - 1.0
+    - 0.9
+    - 0.65
+    - 0.9
+    stroke_width: 0.007
+  - type: circle
+    cx: 0.5
+    cy: 0.43
+    radius: 0.41
+    fill_color: null
+    stroke_color:
+    - 0.35
+    - 0.92
+    - 0.98
+    - 0.35
+    stroke_width: 0.004
+  - type: line
+    points:
+    - - 0.0
+      - 0.6
+    - - 1.0
+      - 0.6
+    color:
+    - 0.35
+    - 0.92
+    - 0.98
+    - 0.55
+    stroke_width: 0.003
+    closed: false
+    fill_color: null
+    line_cap: round
+    line_join: round
+    dash: null
+- id: fg_hud
+  name: fg_hud
+  placement: foreground
+  visible: true
+  opacity: 1.0
+  elements:
+  - type: rect
+    x: 0.0
+    y: 0.0
+    width: 1.0
+    height: 0.08
+    corner_radius: 0.0
+    fill_color:
+    - 0.04
+    - 0.05
+    - 0.08
+    - 0.92
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.92
+    width: 1.0
+    height: 0.08
+    corner_radius: 0.0
+    fill_color:
+    - 0.04
+    - 0.05
+    - 0.08
+    - 0.92
+    stroke_color: null
+    stroke_width: 0.0
+  - type: line
+    points:
+    - - 0.03
+      - 0.13
+    - - 0.03
+      - 0.105
+    - - 0.075
+      - 0.105
+    color:
+    - 0.4
+    - 0.97
+    - 1.0
+    - 0.85
+    stroke_width: 0.0035
+    closed: false
+    fill_color: null
+    line_cap: round
+    line_join: round
+    dash: null
+  - type: line
+    points:
+    - - 0.97
+      - 0.87
+    - - 0.97
+      - 0.895
+    - - 0.925
+      - 0.895
+    color:
+    - 0.4
+    - 0.97
+    - 1.0
+    - 0.85
+    stroke_width: 0.0035
+    closed: false
+    fill_color: null
+    line_cap: round
+    line_join: round
+    dash: null
+  - type: text
+    text: HYBRID CINEMATIC ENGINE // 1080P SHORT
+    x: 0.035
+    y: 0.054
+    font_size: 0.03
+    font_family: Sans
+    bold: true
+    color:
+    - 0.95
+    - 0.97
+    - 1.0
+    - 1.0
+    align: left
+    shadow_color: null
+  - type: text
+    text: HEADLESS WGPU + PYCAIRO + FFMPEG
+    x: 0.965
+    y: 0.97
+    font_size: 0.026
+    font_family: Sans
+    bold: true
+    color:
+    - 0.4
+    - 0.97
+    - 1.0
+    - 0.95
+    align: right
+    shadow_color: null
+line_art:
+  enabled: true
+  color:
+  - 0.05
+  - 0.06
+  - 0.1
+  - 1.0
+  thickness: 1.8
+  depth_threshold: 0.05
+  normal_threshold: 0.4
+  use_inverted_hull: false
+  hull_width: 0.025
+post_process:
+  enabled: true
+  exposure: 1.03
+  contrast: 1.06
+  saturation: 1.08
+  tint:
+  - 1.0
+  - 1.0
+  - 1.0
+  vignette_strength: 0.22
+  vignette_softness: 0.55
+  bloom_strength: 0.28
+  bloom_threshold: 0.76
+shots:
+- id: shot_establishing
+  name: shot_establishing
+  camera_id: cam_wide
+  start_time: 0.0
+  end_time: 2.6
+  transition: fade_black
+  transition_duration: 0.25
+- id: shot_hero_closeup
+  name: shot_hero_closeup
+  camera_id: cam_hero
+  start_time: 2.6
+  end_time: 5.0
+  transition: fade_black
+  transition_duration: 0.3
+active_camera_id: cam_wide
+metadata: {}

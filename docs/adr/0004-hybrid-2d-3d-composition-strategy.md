@@ -1,6 +1,6 @@
 # ADR-0004: Hybrid 2D/3D Composition and Stylized Line-Art Strategy
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-17
 - **Decision Makers:** Lead Architect & Project Owner
 
