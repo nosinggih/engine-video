@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -51,12 +52,21 @@ class ResolvedLighting:
     point_intensity: float
     point_radius: float
 
+    spot_position: tuple[float, float, float]
+    spot_direction: tuple[float, float, float]
+    spot_color_linear: tuple[float, float, float]
+    spot_intensity: float
+    spot_radius: float
+    spot_cos_inner: float
+    spot_cos_outer: float
+
 
 def resolve_lighting(lights: Sequence[LightSpec]) -> ResolvedLighting:
-    """Extract primary directional, ambient, and optional point light with stylized defaults."""
+    """Extract directional, ambient, optional point, and optional spot light."""
     key_light: LightSpec | None = None
     ambient_light: LightSpec | None = None
     point_light: LightSpec | None = None
+    spot_light: LightSpec | None = None
 
     for light in lights:
         if light.type == "directional" and key_light is None:
@@ -65,6 +75,8 @@ def resolve_lighting(lights: Sequence[LightSpec]) -> ResolvedLighting:
             ambient_light = light
         elif light.type == "point" and point_light is None:
             point_light = light
+        elif light.type == "spot" and spot_light is None:
+            spot_light = light
 
     if key_light is None:
         key_light = LightSpec(
@@ -102,6 +114,26 @@ def resolve_lighting(lights: Sequence[LightSpec]) -> ResolvedLighting:
         pt_int = 0.0
         pt_rad = 1.0
 
+    if spot_light is not None:
+        sp_pos = spot_light.position
+        sp_dir_arr = normalize(as_vec3(spot_light.direction))
+        if float(np.linalg.norm(sp_dir_arr)) < 1e-9:
+            sp_dir_arr = normalize(as_vec3((0.0, -1.0, 0.0)))
+        sp_dir = (float(sp_dir_arr[0]), float(sp_dir_arr[1]), float(sp_dir_arr[2]))
+        sp_col = srgb_to_linear_rgb(spot_light.color)
+        sp_int = spot_light.intensity
+        sp_rad = spot_light.radius
+        sp_cos_in = math.cos(math.radians(spot_light.inner_cone_deg))
+        sp_cos_out = math.cos(math.radians(spot_light.outer_cone_deg))
+    else:
+        sp_pos = (0.0, 0.0, 0.0)
+        sp_dir = (0.0, -1.0, 0.0)
+        sp_col = (0.0, 0.0, 0.0)
+        sp_int = 0.0
+        sp_rad = 1.0
+        sp_cos_in = math.cos(math.radians(18.0))
+        sp_cos_out = math.cos(math.radians(32.0))
+
     return ResolvedLighting(
         key_dir_to_light=(float(to_light[0]), float(to_light[1]), float(to_light[2])),
         key_color_linear=srgb_to_linear_rgb(key_light.color),
@@ -115,6 +147,13 @@ def resolve_lighting(lights: Sequence[LightSpec]) -> ResolvedLighting:
         point_color_linear=pt_col,
         point_intensity=pt_int,
         point_radius=pt_rad,
+        spot_position=sp_pos,
+        spot_direction=sp_dir,
+        spot_color_linear=sp_col,
+        spot_intensity=sp_int,
+        spot_radius=sp_rad,
+        spot_cos_inner=sp_cos_in,
+        spot_cos_outer=sp_cos_out,
     )
 
 

@@ -141,14 +141,14 @@ Following completion of the MVP (Phases 0–5) and the visual/architecture audit
 ---
 
 ## Phase 7 — Atmospheric, Material & Lighting Upgrade (Stage B)
-**Status:** `NEXT`  
-**Design Docs:** [docs/specs/VISUAL_DIRECTION.md](specs/VISUAL_DIRECTION.md) · [docs/architecture/rendering-pipeline.md](architecture/rendering-pipeline.md)
+**Status:** `DONE` (Verified: 55/55 pytest passing, `mypy --strict` 0 errors, `ruff` 0 errors, Phase 7 atmospheric morning-haze + normal/roughness maps + spotlight diorama visually verified at 1280×720 in 1.51s)  
+**Design Docs:** [docs/specs/VISUAL_DIRECTION.md](specs/VISUAL_DIRECTION.md) · [docs/architecture/rendering-pipeline.md](architecture/rendering-pipeline.md) · [docs/api/phase7-atmosphere-and-materials.md](api/phase7-atmosphere-and-materials.md)
 
 ### Scope
-- [ ] **Distance Fog & Atmospheric Haze (WGSL):** Configurable linear/exponential distance fog (`FogConfig`: color, start, end, density, horizon height falloff) blending 3D terrain and midground smoothly into 2D painted backdrops.
-- [ ] **Surface Material Depth (WGSL):** Optional tangent-space normal maps and roughness variation maps on stylized `toon`/`textured` materials without sacrificing the stylized non-photorealistic aesthetic.
-- [ ] **Spot Lights & Extended Lighting:** Add `spot` light type (cone inner/outer angle, falloff) alongside existing `directional`, `ambient`, and `point` lights for dramatic cinematic staging.
-- [ ] **SceneBuilder, CLI & Benchmarks:** Expose fog, spot lights, and material texture maps in `SceneSpec`, `SceneBuilder`, and `hce` CLI; verify Intel UHD 730 render performance stays comfortably under `< 5 min` for 5s scenes.
+- [x] **Distance Fog & Atmospheric Haze (WGSL):** Configurable `linear`/`exp`/`exp2` distance fog (`FogConfig`: color, start, end, density, vertical `height_falloff`/`height_base`, and `affect_backdrops=False` protection) smoothly blending 3D terrain and midground into 2D painted backdrops.
+- [x] **Surface Material Depth (WGSL):** Screen-space tangent normal mapping (`normal_map_path`, `normal_strength`, zero extra vertex attributes) and roughness-modulated stylized toon specular & rim highlights (`roughness`, `roughness_map_path`) while preserving crisp Pass 3 geometric ink outlines.
+- [x] **Spot Lights & Extended Lighting:** Added `spot` light type (`inner_cone_deg`, `outer_cone_deg`, smooth cone falloff, quadratic distance attenuation, toon diffuse + gloss-scaled specular) alongside existing `directional`, `ambient`, and `point` lights.
+- [x] **SceneBuilder, CLI, Tests & Showcase:** Exposed `set_fog`, `add_light(light_type="spot")`, `add_material(normal_map_path/roughness/roughness_map_path/receive_fog)`, `hce style fog`, `hce light add --type spot`, `tests/test_phase7_atmosphere_and_materials.py`, `docs/api/phase7-atmosphere-and-materials.md`, and `examples/phase7_atmospheric_diorama.py`.
 
 ### Acceptance Criteria
 - A stylized hybrid 2D/3D outdoor scene renders seamlessly into a painted backdrop via atmospheric fog, with normal-mapped surfaces and spot-lit hero accents passing automated D3D12/Vulkan GPU tests within the `< 5 min` 5-second scene budget.
@@ -156,7 +156,7 @@ Following completion of the MVP (Phases 0–5) and the visual/architecture audit
 ---
 
 ## Phase 8 — Scene Intelligence, Visual Validation & Regression (Stage C)
-**Status:** `PLANNED` (Pending approval of [ADR-0008](adr/0008-scene-intelligence-and-visual-validation.md))  
+**Status:** `NEXT` ([ADR-0008](adr/0008-scene-intelligence-and-visual-validation.md) accepted)  
 **Design Docs:** [docs/specs/SCENE_INTELLIGENCE.md](specs/SCENE_INTELLIGENCE.md) · [docs/specs/ANIMATION_SYSTEM.md](specs/ANIMATION_SYSTEM.md) · [docs/architecture/scene-intelligence.md](architecture/scene-intelligence.md)
 
 ### Scope
@@ -180,7 +180,7 @@ The user's external audit archive in `docs/revisi/` is preserved intact for refe
 | Phase 0 — Core Engine Stabilization & Foundation | Phases 0–2 (Runtime, `SceneSpec`, `wgpu` DX12/Vulkan, `pytest`/`mypy`/`ruff`) | `DONE` |
 | Phase 1 — Asset Pipeline & Library System | **Phase 6 (Stage A)** — `hce.assets` (`asset.json`, registry, `.glb`/`.obj`, cutout, validator) | `DONE` |
 | Phase 2 — Procedural Modeling Foundation | **Phase 6 (Stage A)** — `hce.geometry.modeling` (`extrude`, `bevel`, `lathe`, `loft`) | `DONE` |
-| Phase 3 — Visual Direction & Lighting System | Phases 2 & 4 (`DONE`: toon/flat/gradient/line-art/shadows) + **Phase 7 (Stage B)** (fog, normal/roughness maps, spot lights) | `PARTIAL → Phase 7` |
+| Phase 3 — Visual Direction & Lighting System | Phases 2 & 4 (`DONE`: toon/flat/gradient/line-art/shadows) + **Phase 7 (Stage B)** (fog, normal/roughness maps, spot lights) | `DONE` |
 | Phase 4 — Scene Intelligence & Progressive Construction | **Phase 8 (Stage C)** — `ScenePlan`, 5-pass workflow, Benchmark Library | `PLANNED` |
 | Phase 5 — Hybrid 2D/3D Integration | Phase 4 (`DONE`: sprites, image planes, 3D strokes, `pycairo`) + **Phase 6** (official cutout & `clamp-to-edge`) | `DONE` |
 | Phase 6 — Motion & Animation System | Phase 3 (`DONE`: 22 easings, Bezier, arcs, spring, squash/stretch, anticipation) + **Phase 8** (`pendulum`, `impact_recoil`, validator) | `DONE (core) + Phase 8` |

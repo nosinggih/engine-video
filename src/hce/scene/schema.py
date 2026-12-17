@@ -248,6 +248,28 @@ class LineArtConfig(BaseModel):
     hull_width: float = Field(default=0.025, gt=0.0, le=0.5)
 
 
+class FogConfig(BaseModel):
+    """Atmospheric distance fog / morning haze settings for 3D depth separation."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    mode: Literal["linear", "exp", "exp2"] = "linear"
+    color: ColorRGBA = (0.88, 0.90, 0.84, 1.0)
+    start: float = Field(default=10.0, ge=0.0)
+    end: float = Field(default=45.0, gt=0.0)
+    density: float = Field(default=0.035, ge=0.0, le=2.0)
+    height_falloff: float = Field(default=0.0, ge=0.0, le=2.0)
+    height_base: float = 0.0
+    affect_backdrops: bool = False
+
+    @model_validator(mode="after")
+    def _validate_fog_range(self) -> FogConfig:
+        if self.end <= self.start:
+            raise ValueError("Fog end distance must be greater than start distance")
+        return self
+
+
 class PostProcessConfig(BaseModel):
     """Stylized color grading, bloom/glow, and vignette settings (Pass 4)."""
 
@@ -394,6 +416,11 @@ class MaterialSpec(BaseModel):
     texture_wrap: Literal["repeat", "clamp"] = "repeat"
     asset_id: str | None = None
     assets_root: str | None = None
+    normal_map_path: str | None = None
+    normal_strength: float = Field(default=1.0, ge=0.0, le=3.0)
+    roughness: float = Field(default=0.45, ge=0.04, le=1.0)
+    roughness_map_path: str | None = None
+    receive_fog: bool = True
 
 
 class CameraSpec(BaseModel):
@@ -420,19 +447,27 @@ class CameraSpec(BaseModel):
 
 
 class LightSpec(BaseModel):
-    """Scene light definition (directional, ambient, or point)."""
+    """Scene light definition (directional, ambient, point, or spot)."""
 
     model_config = ConfigDict(extra="forbid")
 
     id: str = Field(min_length=1)
     name: str | None = None
-    type: Literal["directional", "ambient", "point"] = "directional"
+    type: Literal["directional", "ambient", "point", "spot"] = "directional"
     color: ColorRGBA = (1.0, 0.98, 0.94, 1.0)
     intensity: float = Field(default=1.0, ge=0.0)
     direction: Vec3Tuple = (-0.5, -1.0, -0.4)
     position: Vec3Tuple = (3.0, 4.0, 3.0)
     radius: float = Field(default=12.0, gt=0.0)
+    inner_cone_deg: float = Field(default=18.0, gt=0.0, lt=89.0)
+    outer_cone_deg: float = Field(default=32.0, gt=0.0, lt=90.0)
     cast_shadows: bool = True
+
+    @model_validator(mode="after")
+    def _validate_spot_cones(self) -> LightSpec:
+        if self.outer_cone_deg < self.inner_cone_deg:
+            raise ValueError("Spot light outer_cone_deg must be >= inner_cone_deg")
+        return self
 
 
 class AnticipationModifierSpec(BaseModel):
@@ -617,6 +652,7 @@ class SceneSpec(BaseModel):
     animations: list[AnimationClipSpec] = Field(default_factory=list)
     layers_2d: list[Layer2DSpec] = Field(default_factory=list)
     line_art: LineArtConfig = Field(default_factory=LineArtConfig)
+    fog: FogConfig = Field(default_factory=FogConfig)
     post_process: PostProcessConfig = Field(default_factory=PostProcessConfig)
     shots: list[ShotSpec] = Field(default_factory=list)
     active_camera_id: str | None = None

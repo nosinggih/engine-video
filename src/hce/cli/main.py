@@ -31,6 +31,7 @@ from hce.scene.schema import (
     CubeGeometry,
     CylinderGeometry,
     Element2DSpec,
+    FogConfig,
     GeometrySpec,
     ImagePlaneGeometry,
     KeyframeSpec,
@@ -557,6 +558,22 @@ def cmd_material_add(
     opacity: float = typer.Option(1.0, "--opacity", min=0.0, max=1.0, help="Material opacity."),
     toon_steps: int = typer.Option(3, "--toon-steps", min=1, max=8, help="Toon shading bands."),
     texture: str | None = typer.Option(None, "--texture", help="Optional texture image path."),
+    texture_wrap: Literal["repeat", "clamp"] = typer.Option(
+        "repeat", "--texture-wrap", help="Texture addressing mode: repeat|clamp."
+    ),
+    normal_map: str | None = typer.Option(
+        None, "--normal-map", help="Optional tangent-space normal map path."
+    ),
+    normal_strength: float = typer.Option(
+        1.0, "--normal-strength", min=0.0, max=3.0, help="Normal map perturbation strength."
+    ),
+    roughness: float = typer.Option(
+        0.45, "--roughness", min=0.04, max=1.0, help="Surface roughness [0.04..1.0]."
+    ),
+    roughness_map: str | None = typer.Option(
+        None, "--roughness-map", help="Optional grayscale roughness map path."
+    ),
+    receive_fog: bool = typer.Option(True, "--fog/--no-fog", help="Apply atmospheric fog."),
     as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
 ) -> None:
     """Add a stylized material definition to a scene."""
@@ -574,6 +591,12 @@ def cmd_material_add(
                 opacity=opacity,
                 toon_steps=toon_steps,
                 texture_path=texture,
+                texture_wrap=texture_wrap,
+                normal_map_path=normal_map,
+                normal_strength=normal_strength,
+                roughness=roughness,
+                roughness_map_path=roughness_map,
+                receive_fog=receive_fog,
             )
         )
         save_scene(scene, scene_path)
@@ -636,18 +659,22 @@ def cmd_camera_add(
 def cmd_light_add(
     scene_path: Path = typer.Argument(..., help="Scene file path to modify."),
     light_id: str = typer.Option(..., "--id", help="Unique light ID."),
-    light_type: Literal["directional", "ambient", "point"] = typer.Option(
-        "directional", "--type", help="Light type."
+    light_type: Literal["directional", "ambient", "point", "spot"] = typer.Option(
+        "directional", "--type", help="Light type: directional|ambient|point|spot."
     ),
     color: str = typer.Option("1.0,0.98,0.94,1.0", "--color", help="Light color r,g,b[,a]."),
     intensity: float = typer.Option(1.0, "--intensity", min=0.0, help="Light intensity."),
-    direction: str = typer.Option("-0.5,-1.0,-0.4", "--dir", help="Directional ray vector x,y,z."),
-    pos: str = typer.Option("3,4,3", "--pos", help="Point light position x,y,z."),
-    radius: float = typer.Option(12.0, "--radius", help="Point light attenuation radius."),
+    direction: str = typer.Option(
+        "-0.5,-1.0,-0.4", "--dir", help="Directional/spot ray vector x,y,z."
+    ),
+    pos: str = typer.Option("3,4,3", "--pos", help="Point/spot light position x,y,z."),
+    radius: float = typer.Option(12.0, "--radius", help="Point/spot attenuation radius."),
+    inner_cone: float = typer.Option(18.0, "--inner-cone", help="Spot inner cone angle (deg)."),
+    outer_cone: float = typer.Option(32.0, "--outer-cone", help="Spot outer cone angle (deg)."),
     cast_shadows: bool = typer.Option(True, "--shadows/--no-shadows", help="Cast shadow map."),
     as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
 ) -> None:
-    """Add a directional, ambient, or point light to a scene."""
+    """Add a directional, ambient, point, or spot light to a scene."""
     try:
         scene = load_scene(scene_path)
         col = _parse_color(color, flag_name="--color") or (1.0, 0.98, 0.94, 1.0)
@@ -663,6 +690,8 @@ def cmd_light_add(
                 direction=dir_v,
                 position=pos_v,
                 radius=radius,
+                inner_cone_deg=inner_cone,
+                outer_cone_deg=outer_cone,
                 cast_shadows=cast_shadows,
             )
         )
@@ -936,6 +965,51 @@ def cmd_style_line_art(
         _emit_ok("style line-art", {"scene": str(scene_path), **cfg.model_dump()}, as_json=as_json)
     except HCEError as exc:
         _emit_error("style line-art", exc, as_json=as_json)
+
+
+@style_app.command("fog")
+def cmd_style_fog(
+    scene_path: Path = typer.Argument(..., help="Scene file path to modify."),
+    enabled: bool = typer.Option(
+        True, "--enable/--disable", help="Enable/disable atmospheric fog."
+    ),
+    mode: Literal["linear", "exp", "exp2"] = typer.Option(
+        "linear", "--mode", help="Fog falloff mode: linear|exp|exp2."
+    ),
+    color: str = typer.Option("0.88,0.90,0.84,1.0", "--color", help="Fog color r,g,b[,a]."),
+    start: float = typer.Option(10.0, "--start", min=0.0, help="Fog start distance (m)."),
+    end: float = typer.Option(45.0, "--end", help="Fog full-opacity distance (m, linear mode)."),
+    density: float = typer.Option(0.035, "--density", min=0.0, help="Fog density (exp/exp2)."),
+    height_falloff: float = typer.Option(
+        0.0, "--height-falloff", min=0.0, help="Vertical valley mist decay rate."
+    ),
+    height_base: float = typer.Option(0.0, "--height-base", help="Base Y height for ground mist."),
+    affect_backdrops: bool = typer.Option(
+        False, "--affect-backdrops/--preserve-backdrops", help="Whether fog blends image planes."
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
+) -> None:
+    """Configure atmospheric distance fog / morning haze for a scene."""
+    try:
+        scene = load_scene(scene_path)
+        fog_col = _parse_color(color, flag_name="--color") or (0.88, 0.90, 0.84, 1.0)
+        cfg = scene.set_fog(
+            FogConfig(
+                enabled=enabled,
+                mode=mode,
+                color=fog_col,
+                start=start,
+                end=end,
+                density=density,
+                height_falloff=height_falloff,
+                height_base=height_base,
+                affect_backdrops=affect_backdrops,
+            )
+        )
+        save_scene(scene, scene_path)
+        _emit_ok("style fog", {"scene": str(scene_path), **cfg.model_dump()}, as_json=as_json)
+    except HCEError as exc:
+        _emit_error("style fog", exc, as_json=as_json)
 
 
 @style_app.command("post-process")

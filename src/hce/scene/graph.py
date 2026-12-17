@@ -25,6 +25,7 @@ from hce.scene.schema import (
     SCHEMA_VERSION,
     AnimationClipSpec,
     CameraSpec,
+    FogConfig,
     GeometrySpec,
     ImagePlaneGeometry,
     Layer2DSpec,
@@ -59,6 +60,7 @@ class EvaluatedObject:
     outline_enabled: bool = True
     billboard_mode: str | None = None
     is_image_card: bool = False
+    is_backdrop_plane: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,6 +129,7 @@ class Scene:
             layer.id: layer for layer in self._spec.layers_2d
         }
         self._line_art: LineArtConfig = self._spec.line_art.model_copy(deep=True)
+        self._fog: FogConfig = self._spec.fog.model_copy(deep=True)
         self._post_process: PostProcessConfig = self._spec.post_process.model_copy(deep=True)
         self._shots: dict[str, ShotSpec] = {s.id: s for s in self._spec.shots}
 
@@ -177,6 +180,7 @@ class Scene:
             animations=[clip.model_copy(deep=True) for clip in self._animations.values()],
             layers_2d=[layer.model_copy(deep=True) for layer in self._layers_2d.values()],
             line_art=self._line_art.model_copy(deep=True),
+            fog=self._fog.model_copy(deep=True),
             post_process=self._post_process.model_copy(deep=True),
             shots=[s.model_copy(deep=True) for s in self._shots.values()],
             active_camera_id=self._spec.active_camera_id,
@@ -396,6 +400,10 @@ class Scene:
         self._line_art = config.model_copy(deep=True)
         return self._line_art
 
+    def set_fog(self, config: FogConfig) -> FogConfig:
+        self._fog = config.model_copy(deep=True)
+        return self._fog
+
     def set_post_process(self, config: PostProcessConfig) -> PostProcessConfig:
         self._post_process = config.model_copy(deep=True)
         return self._post_process
@@ -513,6 +521,7 @@ class Scene:
                 obj.geometry.billboard if isinstance(obj.geometry, SpriteGeometry) else None
             )
             is_image_card = isinstance(obj.geometry, (ImagePlaneGeometry, SpriteGeometry))
+            is_backdrop_plane = isinstance(obj.geometry, ImagePlaneGeometry)
             evaluated[oid] = EvaluatedObject(
                 id=obj.id,
                 name=obj.name or obj.id,
@@ -528,6 +537,7 @@ class Scene:
                 outline_enabled=obj.outline_enabled,
                 billboard_mode=billboard_mode,
                 is_image_card=is_image_card,
+                is_backdrop_plane=is_backdrop_plane,
             )
 
         scene_bounds = AABB.merge(all_boxes) if all_boxes else None

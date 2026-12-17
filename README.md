@@ -4,10 +4,10 @@ An independent, AI-first, headless 3D and hybrid 2D/3D animation engine designed
 
 ## Project Status
 
-**Current Phase:** **Phases 0–6 Complete & Verified (MVP + V2 Stage A Asset Pipeline & Procedural Modeling)**  
-- 51/51 tests passing (`pytest`), `mypy --strict` 0 errors, `ruff` 0 errors.
-- Benchmarks on Intel UHD Graphics 730 (D3D12): 5s `1920×1080 @ 30fps` Hybrid 2D/3D MP4 in **116.58s**; 5s `1280×720 @ 30fps` Hybrid AI-backdrop + 3D tricycle MP4 in **41.90s**; Phase 6 `.glb` + procedural modeling + cutout sprite diorama (`1280×720`) in **1.32s**.
-- Next milestone: **Phase 7 (Stage B) — Atmospheric Fog, Normal/Roughness Maps & Spot Lights**.
+**Current Phase:** **Phases 0–7 Complete & Verified (MVP + V2 Stage A Asset Pipeline + Stage B Atmosphere & Material Depth)**  
+- 55/55 tests passing (`pytest`), `mypy --strict` 0 errors, `ruff` 0 errors.
+- Benchmarks on Intel UHD Graphics 730 (D3D12): 5s `1920×1080 @ 30fps` Hybrid 2D/3D MP4 in **116.58s**; 5s `1280×720 @ 30fps` Hybrid AI-backdrop + 3D tricycle MP4 in **41.90s**; Phase 7 atmospheric fog + normal/roughness maps + spotlight diorama (`1280×720`) in **1.51s**.
+- Next milestone: **Phase 8 (Stage C) — Scene Intelligence, Visual Validation & Regression** ([ADR-0008](docs/adr/0008-scene-intelligence-and-visual-validation.md)).
 
 ## Core Capabilities
 
@@ -58,4 +58,4 @@ e:\APLIKASI\engine\
 - Companion Specifications: [Asset Pipeline](docs/specs/ASSET_PIPELINE.md) · [Visual Direction](docs/specs/VISUAL_DIRECTION.md) · [Animation System](docs/specs/ANIMATION_SYSTEM.md) · [Scene Intelligence](docs/specs/SCENE_INTELLIGENCE.md)
 - Architecture Docs: [Overview](docs/architecture/overview.md) · [Technology Decisions](docs/architecture/technology-decisions.md) · [Rendering Pipeline](docs/architecture/rendering-pipeline.md) · [Animation System](docs/architecture/animation-system.md) · [Asset Pipeline (V2)](docs/architecture/asset-pipeline.md) · [Scene Intelligence (V2)](docs/architecture/scene-intelligence.md)
 - [Architecture Decision Records (ADRs)](docs/adr/README.md)
-- Phase API & CLI Guides: [Phase 1](docs/api/phase1-core-runtime.md) · [Phase 2](docs/api/phase2-rendering.md) · [Phase 3](docs/api/phase3-animation.md) · [Phase 4](docs/api/phase4-hybrid2d.md) · [Phase 5](docs/api/phase5-cinematic-export.md) · [Phase 6](docs/api/phase6-asset-pipeline.md)
+- Phase API & CLI Guides: [Phase 1](docs/api/phase1-core-runtime.md) · [Phase 2](docs/api/phase2-rendering.md) · [Phase 3](docs/api/phase3-animation.md) · [Phase 4](docs/api/phase4-hybrid2d.md) · [Phase 5](docs/api/phase5-cinematic-export.md) · [Phase 6](docs/api/phase6-asset-pipeline.md) · [Phase 7](docs/api/phase7-atmosphere-and-materials.md)

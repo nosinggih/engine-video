@@ -20,6 +20,7 @@ from hce.scene.schema import (
     CylinderGeometry,
     Element2DSpec,
     ExtrudeGeometry,
+    FogConfig,
     GeometrySpec,
     ImagePlaneGeometry,
     KeyframeSpec,
@@ -98,6 +99,11 @@ class SceneBuilder:
         texture_wrap: Literal["repeat", "clamp"] = "repeat",
         asset_id: str | None = None,
         assets_root: str | None = None,
+        normal_map_path: str | None = None,
+        normal_strength: float = 1.0,
+        roughness: float = 0.45,
+        roughness_map_path: str | None = None,
+        receive_fog: bool = True,
     ) -> SceneBuilder:
         self._scene.add_material(
             MaterialSpec(
@@ -112,6 +118,11 @@ class SceneBuilder:
                 texture_wrap=texture_wrap,
                 asset_id=asset_id,
                 assets_root=assets_root,
+                normal_map_path=normal_map_path,
+                normal_strength=normal_strength,
+                roughness=roughness,
+                roughness_map_path=roughness_map_path,
+                receive_fog=receive_fog,
             )
         )
         return self
@@ -153,12 +164,14 @@ class SceneBuilder:
         light_id: str,
         *,
         name: str | None = None,
-        light_type: Literal["directional", "ambient", "point"] = "directional",
+        light_type: Literal["directional", "ambient", "point", "spot"] = "directional",
         color: ColorRGBA = (1.0, 0.98, 0.94, 1.0),
         intensity: float = 1.0,
         direction: Sequence[float] = (-0.5, -1.0, -0.4),
         position: Sequence[float] = (3.0, 4.0, 3.0),
         radius: float = 12.0,
+        inner_cone_deg: float = 18.0,
+        outer_cone_deg: float = 32.0,
         cast_shadows: bool = True,
     ) -> SceneBuilder:
         self._scene.add_light(
@@ -171,6 +184,8 @@ class SceneBuilder:
                 direction=_to_vec3(direction),
                 position=_to_vec3(position),
                 radius=radius,
+                inner_cone_deg=inner_cone_deg,
+                outer_cone_deg=outer_cone_deg,
                 cast_shadows=cast_shadows,
             )
         )
@@ -802,6 +817,34 @@ class SceneBuilder:
                 visible=visible,
                 opacity=opacity,
                 elements=list(elements),
+            )
+        )
+        return self
+
+    def set_fog(
+        self,
+        *,
+        enabled: bool = True,
+        mode: Literal["linear", "exp", "exp2"] = "linear",
+        color: ColorRGBA = (0.88, 0.90, 0.84, 1.0),
+        start: float = 10.0,
+        end: float = 45.0,
+        density: float = 0.035,
+        height_falloff: float = 0.0,
+        height_base: float = 0.0,
+        affect_backdrops: bool = False,
+    ) -> SceneBuilder:
+        self._scene.set_fog(
+            FogConfig(
+                enabled=enabled,
+                mode=mode,
+                color=color,
+                start=start,
+                end=end,
+                density=density,
+                height_falloff=height_falloff,
+                height_base=height_base,
+                affect_backdrops=affect_backdrops,
             )
         )
         return self

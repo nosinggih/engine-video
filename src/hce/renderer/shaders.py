@@ -79,6 +79,12 @@ struct SceneUniforms {
     shadow_tint: vec4<f32>,       // rgb = linear stylized shadow tint, w = shadow_strength
     point_light_pos: vec4<f32>,   // xyz = pos, w = point_intensity
     point_light_color: vec4<f32>, // rgb = linear color, w = point_radius
+    spot_light_pos: vec4<f32>,    // xyz = pos, w = spot_intensity
+    spot_light_dir: vec4<f32>,    // xyz = normalized ray dir, w = spot_radius
+    spot_light_color: vec4<f32>,  // rgb = linear color, w = cos_inner
+    fog_color: vec4<f32>,         // rgb = linear fog color, w = mode (0=off, 1=linear, 2=exp, 3=exp2)
+    fog_params: vec4<f32>,        // x = start, y = end, z = density, w = height_falloff
+    extra_params: vec4<f32>,      // x = spot_cos_outer, y = fog_height_base, z = 0, w = 0
 };
 
 struct ObjectUniforms {
@@ -88,6 +94,7 @@ struct ObjectUniforms {
     secondary_color: vec4<f32>,   // rgb = linear secondary/rim color, a = rim_strength
     material_params: vec4<f32>,   // x = style (0=flat, 1=gradient, 2=toon), y = toon_steps, z = use_tex, w = grad_min_y
     bounds_params: vec4<f32>,     // x = grad_max_y, y = spec_strength, z = receive_shadows, w = object_id_norm
+    surface_params: vec4<f32>,    // x = use_normal_map (0/1), y = normal_strength, z = roughness, w = receive_fog (0/1)
 };
 
 @group(0) @binding(0) var<uniform> scene: SceneUniforms;
@@ -97,6 +104,8 @@ struct ObjectUniforms {
 @group(1) @binding(0) var<uniform> obj: ObjectUniforms;
 @group(1) @binding(1) var albedo_tex: texture_2d<f32>;
 @group(1) @binding(2) var albedo_sampler: sampler;
+@group(1) @binding(3) var normal_tex: texture_2d<f32>;
+@group(1) @binding(4) var roughness_tex: texture_2d<f32>;
 
 struct VertexIn {
     @location(0) position: vec3<f32>,
@@ -136,6 +145,61 @@ fn encode_oct_normal(n_in: vec3<f32>) -> vec2<f32> {
         xy = vec2<f32>((1.0 - abs(xy.y)) * sx, (1.0 - abs(xy.x)) * sy);
     }
     return xy;
+}
+
+fn perturb_normal_screen_space(
+    geom_n: vec3<f32>,
+    dp1: vec3<f32>,
+    dp2: vec3<f32>,
+    duv1: vec2<f32>,
+    duv2: vec2<f32>,
+    map_rgb: vec3<f32>,
+    strength: f32,
+) -> vec3<f32> {
+    let dp2perp = cross(dp2, geom_n);
+    let dp1perp = cross(geom_n, dp1);
+    let t = dp2perp * duv1.x + dp1perp * duv2.x;
+    let b = dp2perp * duv1.y + dp1perp * duv2.y;
+    let max_len = max(dot(t, t), dot(b, b));
+    if (max_len < 1e-10) {
+        return geom_n;
+    }
+    let invmax = inverseSqrt(max_len);
+    let t_norm = t * invmax;
+    let b_norm = b * invmax;
+
+    var ts_n = map_rgb * 2.0 - vec3<f32>(1.0);
+    ts_n = vec3<f32>(ts_n.x * strength, ts_n.y * strength, max(ts_n.z, 0.01));
+    return normalize(t_norm * ts_n.x + b_norm * ts_n.y + geom_n * ts_n.z);
+}
+
+fn compute_fog_factor(world_pos: vec3<f32>, cam_dist: f32) -> f32 {
+    let mode = i32(round(scene.fog_color.w));
+    if (mode <= 0 || obj.surface_params.w < 0.5) {
+        return 0.0;
+    }
+    let fog_start = scene.fog_params.x;
+    let fog_end = max(scene.fog_params.y, fog_start + 1e-4);
+    let fog_density = scene.fog_params.z;
+    let height_falloff = scene.fog_params.w;
+    let height_base = scene.extra_params.y;
+
+    var f: f32 = 0.0;
+    if (mode == 1) {
+        f = clamp((cam_dist - fog_start) / (fog_end - fog_start), 0.0, 1.0);
+    } else if (mode == 2) {
+        let d = max(cam_dist - fog_start, 0.0);
+        f = 1.0 - exp(-fog_density * d);
+    } else {
+        let d = fog_density * max(cam_dist - fog_start, 0.0);
+        f = 1.0 - exp(-d * d);
+    }
+
+    if (height_falloff > 0.0001) {
+        let h_above = max(world_pos.y - height_base, 0.0);
+        f = f * exp(-height_falloff * h_above);
+    }
+    return clamp(f, 0.0, 1.0);
 }
 
 fn sample_shadow_pcf(world_pos: vec3<f32>, world_normal: vec3<f32>) -> f32 {
@@ -178,12 +242,21 @@ fn sample_shadow_pcf(world_pos: vec3<f32>, world_normal: vec3<f32>) -> f32 {
 
 @fragment
 fn fs_main(in: VertexOut) -> FragmentOut {
-    let n = normalize(in.world_normal);
-    let view_dir = normalize(scene.camera_pos.xyz - in.world_pos);
+    let geom_n = normalize(in.world_normal);
+    let cam_vec = scene.camera_pos.xyz - in.world_pos;
+    let cam_dist = length(cam_vec);
+    let view_dir = cam_vec / max(cam_dist, 1e-6);
     let light_dir = normalize(scene.key_light_dir.xyz);
 
+    // Sample all textures and screen-space derivatives in uniform control flow (before discard)
     let tex_sample = textureSample(albedo_tex, albedo_sampler, in.uv);
-    let shadow_vis = sample_shadow_pcf(in.world_pos, n);
+    let normal_sample = textureSample(normal_tex, albedo_sampler, in.uv);
+    let rough_sample = textureSample(roughness_tex, albedo_sampler, in.uv);
+    let dp1 = dpdx(in.world_pos);
+    let dp2 = dpdy(in.world_pos);
+    let duv1 = dpdx(in.uv);
+    let duv2 = dpdy(in.uv);
+    let shadow_vis = sample_shadow_pcf(in.world_pos, geom_n);
 
     var albedo = obj.base_color.rgb;
     var alpha = obj.base_color.a;
@@ -195,8 +268,19 @@ fn fs_main(in: VertexOut) -> FragmentOut {
         discard;
     }
 
-    let linear_depth = clamp(length(scene.camera_pos.xyz - in.world_pos) / 40.0, 0.0, 1.0);
-    let gbuf = vec4<f32>(encode_oct_normal(n), linear_depth, obj.bounds_params.w);
+    var n = geom_n;
+    if (obj.surface_params.x > 0.5) {
+        n = perturb_normal_screen_space(
+            geom_n, dp1, dp2, duv1, duv2, normal_sample.rgb, obj.surface_params.y
+        );
+    }
+
+    let roughness = clamp(obj.surface_params.z * rough_sample.r, 0.04, 1.0);
+    let fog_f = compute_fog_factor(in.world_pos, cam_dist);
+
+    // G-buffer stores clean geometric normal so Pass 3 ink outlines stay crisp on normal-mapped surfaces
+    let linear_depth = clamp(cam_dist / 40.0, 0.0, 1.0);
+    let gbuf = vec4<f32>(encode_oct_normal(geom_n), linear_depth, obj.bounds_params.w);
 
     let style_id = i32(round(obj.material_params.x));
     var out: FragmentOut;
@@ -205,7 +289,8 @@ fn fs_main(in: VertexOut) -> FragmentOut {
     // Style 0: Flat
     if (style_id == 0) {
         let shadow_mix = mix(scene.shadow_tint.rgb, vec3<f32>(1.0), mix(1.0 - scene.shadow_tint.w * 0.45, 1.0, shadow_vis));
-        out.color = vec4<f32>(albedo * shadow_mix, alpha);
+        let flat_rgb = mix(albedo * shadow_mix, scene.fog_color.rgb, fog_f);
+        out.color = vec4<f32>(flat_rgb, alpha);
         return out;
     }
 
@@ -218,11 +303,22 @@ fn fs_main(in: VertexOut) -> FragmentOut {
         let ndotl = max(dot(n, light_dir), 0.0);
         let lit = mix(0.65, 1.08, ndotl * shadow_vis);
         let shadow_factor = mix(scene.shadow_tint.rgb, vec3<f32>(1.0), mix(1.0 - scene.shadow_tint.w * 0.5, 1.0, shadow_vis));
-        out.color = vec4<f32>(grad_col * lit * shadow_factor, alpha);
+        var grad_rgb = grad_col * lit * shadow_factor;
+        if (scene.spot_light_pos.w > 0.001) {
+            let to_spot = scene.spot_light_pos.xyz - in.world_pos;
+            let sp_dist = length(to_spot);
+            let sp_dir_to_light = to_spot / max(sp_dist, 1e-6);
+            let cos_theta = dot(-sp_dir_to_light, normalize(scene.spot_light_dir.xyz));
+            let cone = smoothstep(scene.extra_params.x, max(scene.spot_light_color.w, scene.extra_params.x + 0.001), cos_theta);
+            let sp_atten = clamp(1.0 - sp_dist / max(scene.spot_light_dir.w, 0.001), 0.0, 1.0);
+            let sp_ndotl = max(dot(n, sp_dir_to_light), 0.0);
+            grad_rgb = grad_rgb + grad_col * scene.spot_light_color.rgb * (scene.spot_light_pos.w * cone * sp_atten * sp_atten * sp_ndotl);
+        }
+        out.color = vec4<f32>(mix(grad_rgb, scene.fog_color.rgb, fog_f), alpha);
         return out;
     }
 
-    // Style 2: Toon
+    // Style 2: Toon (with roughness-modulated stylized specular, point light, spot light, and fog)
     let steps = max(obj.material_params.y, 1.0);
     let raw_ndotl = max(dot(n, light_dir), 0.0);
     let quantized = floor(raw_ndotl * steps + 0.25) / steps;
@@ -233,6 +329,7 @@ fn fs_main(in: VertexOut) -> FragmentOut {
     let light_side = albedo * (scene.key_light_color.rgb * scene.key_light_dir.w + scene.ambient_color.rgb * scene.ambient_color.w * 0.35);
     var color = mix(dark_side, light_side, lit_band);
 
+    // Point light contribution
     if (scene.point_light_pos.w > 0.001) {
         let to_pt = scene.point_light_pos.xyz - in.world_pos;
         let dist = length(to_pt);
@@ -242,15 +339,45 @@ fn fs_main(in: VertexOut) -> FragmentOut {
         color = color + albedo * scene.point_light_color.rgb * (scene.point_light_pos.w * atten * atten * pt_band);
     }
 
+    // Spot light contribution
+    if (scene.spot_light_pos.w > 0.001) {
+        let to_spot = scene.spot_light_pos.xyz - in.world_pos;
+        let sp_dist = length(to_spot);
+        let sp_dir_to_light = to_spot / max(sp_dist, 1e-6);
+        let cos_theta = dot(-sp_dir_to_light, normalize(scene.spot_light_dir.xyz));
+        let cone = smoothstep(scene.extra_params.x, max(scene.spot_light_color.w, scene.extra_params.x + 0.001), cos_theta);
+        let sp_atten = clamp(1.0 - sp_dist / max(scene.spot_light_dir.w, 0.001), 0.0, 1.0);
+        let sp_ndotl = max(dot(n, sp_dir_to_light), 0.0);
+        let sp_band = floor(sp_ndotl * steps + 0.3) / steps;
+        let sp_energy = scene.spot_light_pos.w * cone * sp_atten * sp_atten;
+        color = color + albedo * scene.spot_light_color.rgb * (sp_energy * sp_band);
+
+        // Stylized spot specular glint scaled by surface glossiness (1 - roughness)
+        let sp_half = normalize(sp_dir_to_light + view_dir);
+        let sp_ndoth = max(dot(n, sp_half), 0.0);
+        let gloss_sp = clamp(1.0 - roughness, 0.0, 1.0);
+        let sp_thresh = mix(0.84, 0.96, gloss_sp);
+        let sp_spec = smoothstep(sp_thresh - 0.04, sp_thresh + 0.02, sp_ndoth);
+        color = color + scene.spot_light_color.rgb * (sp_spec * sp_energy * gloss_sp * gloss_sp * 0.45);
+    }
+
+    // Roughness-modulated stylized key specular highlight
+    let gloss = clamp(1.0 - roughness, 0.0, 1.0);
+    let spec_thresh = mix(0.80, 0.965, gloss);
+    let spec_soft = mix(0.10, 0.02, gloss);
     let half_vec = normalize(light_dir + view_dir);
     let ndoth = max(dot(n, half_vec), 0.0);
-    let spec_mask = smoothstep(0.92, 0.96, ndoth) * stepped_shadow;
-    color = color + scene.key_light_color.rgb * (spec_mask * obj.bounds_params.y * 0.35);
+    let spec_mask = smoothstep(spec_thresh - spec_soft, spec_thresh + spec_soft, ndoth) * stepped_shadow;
+    let spec_gain = pow(gloss, 1.35) * 0.72;
+    color = color + scene.key_light_color.rgb * (spec_mask * obj.bounds_params.y * spec_gain);
 
+    // Rim highlight (subtly reduced on very rough matte surfaces)
     let rim = pow(1.0 - max(dot(n, view_dir), 0.0), 3.0);
     let rim_mask = smoothstep(0.45, 0.65, rim) * (0.35 + 0.65 * raw_ndotl);
-    color = color + obj.secondary_color.rgb * (rim_mask * obj.secondary_color.a);
+    let rim_rough_mod = mix(0.35, 1.15, gloss);
+    color = color + obj.secondary_color.rgb * (rim_mask * obj.secondary_color.a * rim_rough_mod);
 
+    color = mix(color, scene.fog_color.rgb, fog_f);
     out.color = vec4<f32>(color, alpha);
     return out;
 }

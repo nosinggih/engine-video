@@ -53,6 +53,12 @@ _STYLE_TO_ID: dict[str, float] = {
     "toon": 2.0,
 }
 
+_FOG_MODE_TO_ID: dict[str, float] = {
+    "linear": 1.0,
+    "exp": 2.0,
+    "exp2": 3.0,
+}
+
 
 @dataclass(frozen=True, slots=True)
 class RenderConfig:
@@ -182,6 +188,13 @@ class HeadlessRenderer:
         self._white_tex, self._white_view = self.ctx.create_rgba_texture(
             white_pixel, srgb=True, label="hce_default_white"
         )
+        self._white_linear_tex, self._white_linear_view = self.ctx.create_rgba_texture(
+            white_pixel, srgb=False, label="hce_default_white_linear"
+        )
+        flat_normal_pixel = np.array([[[128, 128, 255, 255]]], dtype=np.uint8)
+        self._flat_normal_tex, self._flat_normal_view = self.ctx.create_rgba_texture(
+            flat_normal_pixel, srgb=False, label="hce_default_flat_normal"
+        )
 
         # Shader modules
         self._shadow_shader = self._device.create_shader_module(
@@ -266,6 +279,22 @@ class HeadlessRenderer:
                     "binding": 2,
                     "visibility": wgpu.ShaderStage.FRAGMENT,
                     "sampler": {"type": wgpu.SamplerBindingType.filtering},
+                },
+                {
+                    "binding": 3,
+                    "visibility": wgpu.ShaderStage.FRAGMENT,
+                    "texture": {
+                        "sample_type": wgpu.TextureSampleType.float,
+                        "view_dimension": wgpu.TextureViewDimension.d2,
+                    },
+                },
+                {
+                    "binding": 4,
+                    "visibility": wgpu.ShaderStage.FRAGMENT,
+                    "texture": {
+                        "sample_type": wgpu.TextureSampleType.float,
+                        "view_dimension": wgpu.TextureViewDimension.d2,
+                    },
                 },
             ]
         )
@@ -455,14 +484,17 @@ class HeadlessRenderer:
         texture_path: str | None,
         base_dir: Path | None,
         cache: dict[str, tuple[wgpu.GPUTexture, wgpu.GPUTextureView]],
+        *,
+        srgb: bool = True,
+        fallback_view: wgpu.GPUTextureView | None = None,
     ) -> tuple[wgpu.GPUTextureView, bool]:
         if not texture_path:
-            return self._white_view, False
+            return (fallback_view if fallback_view is not None else self._white_view), False
 
         path = Path(texture_path)
         if not path.is_absolute() and base_dir is not None:
             path = (base_dir / path).resolve()
-        key = str(path)
+        key = f"{'srgb' if srgb else 'lin'}::{path}"
         if key in cache:
             return cache[key][1], True
 
@@ -480,7 +512,7 @@ class HeadlessRenderer:
                 details={"texture_path": str(path)},
             ) from exc
 
-        tex, view = self.ctx.create_rgba_texture(rgba, srgb=True, label=f"tex_{path.name}")
+        tex, view = self.ctx.create_rgba_texture(rgba, srgb=srgb, label=f"tex_{path.name}")
         cache[key] = (tex, view)
         return view, True
 
@@ -590,7 +622,21 @@ class HeadlessRenderer:
                 tex_path = str(resolved_tex)
 
             tex_view, has_tex = self._load_material_texture(
-                tex_path, cfg.base_dir, tex_cache
+                tex_path, cfg.base_dir, tex_cache, srgb=True, fallback_view=self._white_view
+            )
+            normal_view, has_normal_map = self._load_material_texture(
+                mat_spec.normal_map_path,
+                cfg.base_dir,
+                tex_cache,
+                srgb=False,
+                fallback_view=self._flat_normal_view,
+            )
+            roughness_view, _has_rough_map = self._load_material_texture(
+                mat_spec.roughness_map_path,
+                cfg.base_dir,
+                tex_cache,
+                srgb=False,
+                fallback_view=self._white_linear_view,
             )
             albedo_sampler = (
                 self._albedo_clamp_sampler
@@ -628,6 +674,9 @@ class HeadlessRenderer:
             model_bytes = mat4_to_wgsl_bytes(draw_world_matrix)
             normal_bytes = mat4_to_wgsl_bytes(_normal_matrix_mat4(draw_world_matrix))
 
+            receive_fog = mat_spec.receive_fog and (
+                spec.fog.affect_backdrops or not eobj.is_backdrop_plane
+            )
             obj_uniform_bytes = (
                 model_bytes
                 + normal_bytes
@@ -640,6 +689,12 @@ class HeadlessRenderer:
                     grad_min_y,
                 )
                 + _pack_vec4(grad_max_y, 0.75, 1.0, obj_id_norm)
+                + _pack_vec4(
+                    1.0 if has_normal_map else 0.0,
+                    float(mat_spec.normal_strength),
+                    float(mat_spec.roughness),
+                    1.0 if receive_fog else 0.0,
+                )
             )
             obj_ubuf = create_uniform_buffer(self.ctx, obj_uniform_bytes, label=f"{eobj.id}_u")
             main_obj_bg = self._device.create_bind_group(
@@ -648,6 +703,8 @@ class HeadlessRenderer:
                     {"binding": 0, "resource": {"buffer": obj_ubuf}},
                     {"binding": 1, "resource": tex_view},
                     {"binding": 2, "resource": albedo_sampler},
+                    {"binding": 3, "resource": normal_view},
+                    {"binding": 4, "resource": roughness_view},
                 ],
             )
 
@@ -722,6 +779,40 @@ class HeadlessRenderer:
                 lighting.point_color_linear[1],
                 lighting.point_color_linear[2],
                 lighting.point_radius,
+            )
+            + _pack_vec4(
+                lighting.spot_position[0],
+                lighting.spot_position[1],
+                lighting.spot_position[2],
+                lighting.spot_intensity,
+            )
+            + _pack_vec4(
+                lighting.spot_direction[0],
+                lighting.spot_direction[1],
+                lighting.spot_direction[2],
+                lighting.spot_radius,
+            )
+            + _pack_vec4(
+                lighting.spot_color_linear[0],
+                lighting.spot_color_linear[1],
+                lighting.spot_color_linear[2],
+                lighting.spot_cos_inner,
+            )
+            + _pack_vec4(
+                *srgb_to_linear_rgb(spec.fog.color),
+                _FOG_MODE_TO_ID.get(spec.fog.mode, 1.0) if spec.fog.enabled else 0.0,
+            )
+            + _pack_vec4(
+                float(spec.fog.start),
+                float(spec.fog.end),
+                float(spec.fog.density),
+                float(spec.fog.height_falloff),
+            )
+            + _pack_vec4(
+                lighting.spot_cos_outer,
+                float(spec.fog.height_base),
+                0.0,
+                0.0,
             )
         )
         main_scene_ubuf = create_uniform_buffer(
