@@ -1,0 +1,788 @@
+schema_version: '1.1'
+name: phase6_asset_showcase
+description: 'Phase 6 showcase: imported .glb assets, procedural modeling, and defringed
+  sprites'
+fps: 30
+duration: 3.0
+resolution:
+- 1280
+- 720
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: morning_backdrop
+  name: morning_backdrop
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 5.2
+    - -14.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: image_plane
+    width: 36.0
+    height: 20.0
+  material_id: backdrop_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_ground
+  name: meadow_ground
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - -4.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 36.0
+    depth: 28.0
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: grass_ground
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: courtyard_dais
+  name: courtyard_dais
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.13
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: extrude
+    points_2d:
+    - - 2.2173108780270883
+      - 0.9184402376762154
+    - - 0.9184402376762155
+      - 2.2173108780270883
+    - - -0.9184402376762153
+      - 2.2173108780270883
+    - - -2.2173108780270883
+      - 0.9184402376762157
+    - - -2.2173108780270883
+      - -0.9184402376762152
+    - - -0.9184402376762147
+      - -2.2173108780270883
+    - - 0.918440237676216
+      - -2.217310878027088
+    - - 2.2173108780270883
+      - -0.9184402376762149
+    depth: 0.26
+    cap_top: true
+    cap_bottom: true
+    bevel_width: 0.05
+    bevel_segments: 2
+    flat_shaded: false
+  material_id: stone_warm
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: hero_plinth
+  name: hero_plinth
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.535
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: bevel_box
+    width: 1.25
+    height: 0.55
+    depth: 1.25
+    bevel_radius: 0.08
+    segments: 3
+    flat_shaded: false
+  material_id: stone_warm
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: hero_lantern
+  name: hero_lantern
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.81
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: asset_mesh
+    asset_id: stylized_lantern_v1
+    mesh_path: null
+    assets_root: examples/assets/phase6_demo
+    up_axis: y
+    scale_factor: 1.0
+    target_height_m: null
+    pivot: origin
+    flat_shaded: false
+  material_id: lantern_gold
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: garden_arch
+  name: garden_arch
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - -0.75
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: loft
+    profiles_3d:
+    - - - 1.99
+        - 0.25
+        - -0.22
+      - - 2.31
+        - 0.25
+        - -0.22
+      - - 2.31
+        - 0.25
+        - 0.22
+      - - 1.99
+        - 0.25
+        - 0.22
+    - - - 1.9517627080024285
+        - 0.6382297408120952
+        - -0.22
+      - - 2.265613997731462
+        - 0.7006586438572562
+        - -0.22
+      - - 2.265613997731462
+        - 0.7006586438572562
+        - 0.22
+      - - 1.9517627080024285
+        - 0.6382297408120952
+        - 0.22
+    - - - 1.8385202696974603
+        - 1.0115400304065287
+        - -0.22
+      - - 2.1341617201010723
+        - 1.1339987287633575
+        - -0.22
+      - - 2.1341617201010723
+        - 1.1339987287633575
+        - 0.22
+      - - 1.8385202696974603
+        - 1.0115400304065287
+        - 0.22
+    - - - 1.654624528482065
+        - 1.3555847637090084
+        - -0.22
+      - - 1.9206948044188794
+        - 1.533367238275281
+        - -0.22
+      - - 1.9206948044188794
+        - 1.533367238275281
+        - 0.22
+      - - 1.654624528482065
+        - 1.3555847637090084
+        - 0.22
+    - - - 1.4071424945612296
+        - 1.6571424945612296
+        - -0.22
+      - - 1.633416664540925
+        - 1.883416664540925
+        - -0.22
+      - - 1.633416664540925
+        - 1.883416664540925
+        - 0.22
+      - - 1.4071424945612296
+        - 1.6571424945612296
+        - 0.22
+    - - - 1.1055847637090086
+        - 1.904624528482065
+        - -0.22
+      - - 1.2833672382752812
+        - 2.1706948044188796
+        - -0.22
+      - - 1.2833672382752812
+        - 2.1706948044188796
+        - 0.22
+      - - 1.1055847637090086
+        - 1.904624528482065
+        - 0.22
+    - - - 0.7615400304065287
+        - 2.0885202696974603
+        - -0.22
+      - - 0.8839987287633575
+        - 2.3841617201010723
+        - -0.22
+      - - 0.8839987287633575
+        - 2.3841617201010723
+        - 0.22
+      - - 0.7615400304065287
+        - 2.0885202696974603
+        - 0.22
+    - - - 0.3882297408120954
+        - 2.2017627080024287
+        - -0.22
+      - - 0.4506586438572564
+        - 2.515613997731462
+        - -0.22
+      - - 0.4506586438572564
+        - 2.515613997731462
+        - 0.22
+      - - 0.3882297408120954
+        - 2.2017627080024287
+        - 0.22
+    - - - 1.2185235651516163e-16
+        - 2.2399999999999998
+        - -0.22
+      - - 1.414467053015193e-16
+        - 2.56
+        - -0.22
+      - - 1.414467053015193e-16
+        - 2.56
+        - 0.22
+      - - 1.2185235651516163e-16
+        - 2.2399999999999998
+        - 0.22
+    - - - -0.3882297408120951
+        - 2.2017627080024287
+        - -0.22
+      - - -0.4506586438572561
+        - 2.515613997731462
+        - -0.22
+      - - -0.4506586438572561
+        - 2.515613997731462
+        - 0.22
+      - - -0.3882297408120951
+        - 2.2017627080024287
+        - 0.22
+    - - - -0.7615400304065285
+        - 2.0885202696974603
+        - -0.22
+      - - -0.8839987287633573
+        - 2.3841617201010723
+        - -0.22
+      - - -0.8839987287633573
+        - 2.3841617201010723
+        - 0.22
+      - - -0.7615400304065285
+        - 2.0885202696974603
+        - 0.22
+    - - - -1.105584763709008
+        - 1.9046245284820649
+        - -0.22
+      - - -1.2833672382752805
+        - 2.1706948044188796
+        - -0.22
+      - - -1.2833672382752805
+        - 2.1706948044188796
+        - 0.22
+      - - -1.105584763709008
+        - 1.9046245284820649
+        - 0.22
+    - - - -1.4071424945612294
+        - 1.6571424945612296
+        - -0.22
+      - - -1.6334166645409247
+        - 1.883416664540925
+        - -0.22
+      - - -1.6334166645409247
+        - 1.883416664540925
+        - 0.22
+      - - -1.4071424945612294
+        - 1.6571424945612296
+        - 0.22
+    - - - -1.6546245284820653
+        - 1.3555847637090084
+        - -0.22
+      - - -1.9206948044188796
+        - 1.533367238275281
+        - -0.22
+      - - -1.9206948044188796
+        - 1.533367238275281
+        - 0.22
+      - - -1.6546245284820653
+        - 1.3555847637090084
+        - 0.22
+    - - - -1.8385202696974603
+        - 1.0115400304065287
+        - -0.22
+      - - -2.1341617201010723
+        - 1.1339987287633575
+        - -0.22
+      - - -2.1341617201010723
+        - 1.1339987287633575
+        - 0.22
+      - - -1.8385202696974603
+        - 1.0115400304065287
+        - 0.22
+    - - - -1.9517627080024285
+        - 0.6382297408120959
+        - -0.22
+      - - -2.265613997731462
+        - 0.7006586438572572
+        - -0.22
+      - - -2.265613997731462
+        - 0.7006586438572572
+        - 0.22
+      - - -1.9517627080024285
+        - 0.6382297408120959
+        - 0.22
+    - - - -1.99
+        - 0.2500000000000003
+        - -0.22
+      - - -2.31
+        - 0.2500000000000003
+        - -0.22
+      - - -2.31
+        - 0.2500000000000003
+        - 0.22
+      - - -1.99
+        - 0.2500000000000003
+        - 0.22
+    closed_ring: true
+    closed_loft: false
+    cap_ends: true
+    flat_shaded: true
+  material_id: stone_arch
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: vase_left
+  name: vase_left
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -1.28
+    - 0.26
+    - 0.42
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: lathe
+    profile_ry:
+    - - 0.0
+      - 0.0
+    - - 0.24
+      - 0.0
+    - - 0.42
+      - 0.36
+    - - 0.38
+      - 0.62
+    - - 0.2
+      - 0.82
+    - - 0.28
+      - 0.96
+    segments: 24
+    angle_deg: 360.0
+    flat_shaded: false
+  material_id: ceramic_teal
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: vase_right
+  name: vase_right
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.22
+    - 0.26
+    - 0.52
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: lathe
+    profile_ry:
+    - - 0.0
+      - 0.0
+    - - 0.2
+      - 0.0
+    - - 0.32
+      - 0.28
+    - - 0.18
+      - 0.58
+    - - 0.24
+      - 0.68
+    segments: 24
+    angle_deg: 360.0
+    flat_shaded: false
+  material_id: ceramic_teal
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bush_fl
+  name: bush_fl
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.55
+    - 0.55
+    - 0.55
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.7
+    height: 1.2
+    billboard: cylindrical
+  material_id: bush_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: bush_fr
+  name: bush_fr
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.6
+    - 0.58
+    - 0.4
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.8
+    height: 1.25
+    billboard: cylindrical
+  material_id: bush_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: bush_bl
+  name: bush_bl
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.2
+    - 0.68
+    - -2.2
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.1
+    height: 1.45
+    billboard: cylindrical
+  material_id: bush_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: bush_br
+  name: bush_br
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 3.2
+    - 0.68
+    - -2.2
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.1
+    height: 1.45
+    billboard: cylindrical
+  material_id: bush_mat
+  outline_enabled: false
+  tags: []
+  metadata: {}
+materials:
+- id: grass_ground
+  name: grass_ground
+  style: toon
+  base_color:
+  - 0.34
+  - 0.56
+  - 0.28
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+  texture_wrap: repeat
+  asset_id: null
+  assets_root: null
+- id: stone_warm
+  name: stone_warm
+  style: toon
+  base_color:
+  - 0.76
+  - 0.72
+  - 0.65
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+  texture_wrap: repeat
+  asset_id: null
+  assets_root: null
+- id: stone_arch
+  name: stone_arch
+  style: toon
+  base_color:
+  - 0.66
+  - 0.64
+  - 0.6
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+  texture_wrap: repeat
+  asset_id: null
+  assets_root: null
+- id: lantern_gold
+  name: lantern_gold
+  style: toon
+  base_color:
+  - 0.95
+  - 0.74
+  - 0.28
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.92
+  - 0.58
+  - 1.0
+  opacity: 1.0
+  toon_steps: 4
+  texture_path: null
+  texture_wrap: repeat
+  asset_id: null
+  assets_root: null
+- id: ceramic_teal
+  name: ceramic_teal
+  style: toon
+  base_color:
+  - 0.22
+  - 0.64
+  - 0.72
+  - 1.0
+  secondary_color:
+  - 0.45
+  - 0.86
+  - 0.9
+  - 1.0
+  opacity: 1.0
+  toon_steps: 4
+  texture_path: null
+  texture_wrap: repeat
+  asset_id: null
+  assets_root: null
+- id: backdrop_mat
+  name: backdrop_mat
+  style: flat
+  base_color:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: examples/assets/hybrid_meadow/morning_backdrop.png
+  texture_wrap: clamp
+  asset_id: null
+  assets_root: null
+- id: bush_mat
+  name: bush_mat
+  style: flat
+  base_color:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+  texture_wrap: clamp
+  asset_id: meadow_bush_v1
+  assets_root: examples/assets/phase6_demo
+cameras:
+- id: hero_cam
+  name: hero_cam
+  projection: perspective
+  position:
+  - 0.2
+  - 2.25
+  - 6.2
+  target:
+  - 0.0
+  - 1.05
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 42.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+lights:
+- id: morning_sun
+  name: morning_sun
+  type: directional
+  color:
+  - 1.0
+  - 0.95
+  - 0.84
+  - 1.0
+  intensity: 1.2
+  direction:
+  - -0.55
+  - -0.85
+  - -0.45
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: sky_fill
+  name: sky_fill
+  type: ambient
+  color:
+  - 0.72
+  - 0.84
+  - 1.0
+  - 1.0
+  intensity: 0.45
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+animations: []
+layers_2d: []
+line_art:
+  enabled: true
+  color:
+  - 0.12
+  - 0.14
+  - 0.18
+  - 1.0
+  thickness: 1.25
+  depth_threshold: 0.07
+  normal_threshold: 0.45
+  use_inverted_hull: false
+  hull_width: 0.025
+post_process:
+  enabled: true
+  exposure: 1.04
+  contrast: 1.06
+  saturation: 1.08
+  tint:
+  - 1.0
+  - 1.0
+  - 1.0
+  vignette_strength: 0.14
+  vignette_softness: 0.55
+  bloom_strength: 0.16
+  bloom_threshold: 0.84
+shots: []
+active_camera_id: hero_cam
+metadata: {}

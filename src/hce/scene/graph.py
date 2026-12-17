@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from hce.core.errors import (
@@ -25,6 +26,7 @@ from hce.scene.schema import (
     AnimationClipSpec,
     CameraSpec,
     GeometrySpec,
+    ImagePlaneGeometry,
     Layer2DSpec,
     LightSpec,
     LineArtConfig,
@@ -56,6 +58,7 @@ class EvaluatedObject:
     material_id: str | None
     outline_enabled: bool = True
     billboard_mode: str | None = None
+    is_image_card: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -460,14 +463,14 @@ class Scene:
         self.get_object(object_id)
         return self.resolve_world_transforms()[object_id]
 
-    def build_mesh(self, object_id: str) -> MeshData | None:
+    def build_mesh(self, object_id: str, *, base_dir: Path | None = None) -> MeshData | None:
         """Generate local-space MeshData for an object, or None for empty group nodes."""
         obj = self.get_object(object_id)
         if obj.geometry is None:
             return None
-        return build_mesh_from_spec(obj.geometry)
+        return build_mesh_from_spec(obj.geometry, base_dir=base_dir)
 
-    def evaluate(self, time: float = 0.0) -> EvaluatedScene:
+    def evaluate(self, time: float = 0.0, *, base_dir: Path | None = None) -> EvaluatedScene:
         """Deterministically evaluate animations, transforms, cameras, and bounds at `time`."""
         from hce.animation.evaluator import evaluate_scene_animations
 
@@ -494,7 +497,11 @@ class Scene:
             w_pos_arr = extract_translation(world_mat)
             world_pos: Vec3Tuple = (float(w_pos_arr[0]), float(w_pos_arr[1]), float(w_pos_arr[2]))
 
-            mesh = build_mesh_from_spec(obj.geometry) if obj.geometry is not None else None
+            mesh = (
+                build_mesh_from_spec(obj.geometry, base_dir=base_dir)
+                if obj.geometry is not None
+                else None
+            )
             world_bounds: AABB | None = None
             if mesh is not None:
                 world_pts = transform_points(world_mat, mesh.positions)
@@ -505,6 +512,7 @@ class Scene:
             billboard_mode = (
                 obj.geometry.billboard if isinstance(obj.geometry, SpriteGeometry) else None
             )
+            is_image_card = isinstance(obj.geometry, (ImagePlaneGeometry, SpriteGeometry))
             evaluated[oid] = EvaluatedObject(
                 id=obj.id,
                 name=obj.name or obj.id,
@@ -519,6 +527,7 @@ class Scene:
                 material_id=obj.material_id,
                 outline_enabled=obj.outline_enabled,
                 billboard_mode=billboard_mode,
+                is_image_card=is_image_card,
             )
 
         scene_bounds = AABB.merge(all_boxes) if all_boxes else None

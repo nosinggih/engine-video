@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_count": 2,
+  "entries": [
+    {
+      "id": "meadow_bush_v1",
+      "name": "Morning Meadow Bush",
+      "kind": "sprite",
+      "category": "foliage",
+      "style": "stylized_painterly",
+      "source": "ai_generated",
+      "tier": "library",
+      "asset_dir": "library/foliage/meadow_bush_v1",
+      "file_path": "library/foliage/meadow_bush_v1/meadow_bush.png",
+      "tags": [
+        "meadow",
+        "bush",
+        "foliage",
+        "morning"
+      ],
+      "dimensions": null,
+      "triangle_count": null,
+      "alpha_mode": "cutout"
+    },
+    {
+      "id": "stylized_lantern_v1",
+      "name": "Stylized Courtyard Lantern",
+      "kind": "mesh",
+      "category": "props",
+      "style": "stylized_toon",
+      "source": "imported",
+      "tier": "library",
+      "asset_dir": "library/props/stylized_lantern_v1",
+      "file_path": "library/props/stylized_lantern_v1/model.glb",
+      "tags": [
+        "lantern",
+        "prop",
+        "courtyard",
+        "warm"
+      ],
+      "dimensions": [
+        0.92,
+        1.15,
+        0.8433
+      ],
+      "triangle_count": 452,
+      "alpha_mode": "opaque"
+    }
+  ]
+}

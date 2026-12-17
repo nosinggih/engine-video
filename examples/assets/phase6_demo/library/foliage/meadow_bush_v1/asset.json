@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "id": "meadow_bush_v1",
+  "name": "Morning Meadow Bush",
+  "kind": "sprite",
+  "category": "foliage",
+  "style": "stylized_painterly",
+  "source": "ai_generated",
+  "file": "meadow_bush.png",
+  "textures": [],
+  "tags": [
+    "meadow",
+    "bush",
+    "foliage",
+    "morning"
+  ],
+  "pivot": "bottom_center",
+  "units": "meters",
+  "dimensions": null,
+  "scale_factor": 1.0,
+  "triangle_count": null,
+  "has_uvs": true,
+  "has_normals": true,
+  "alpha_mode": "cutout",
+  "license": "project-internal",
+  "prompt_provenance": null,
+  "metadata": {}
+}

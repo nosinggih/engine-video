@@ -96,3 +96,27 @@ class ExportError(HCEError):
     """Image sequence or video export pipeline failure."""
 
     code = "EXPORT_ERROR"
+
+
+class AssetError(HCEError):
+    """Base error for asset pipeline operations."""
+
+    code = "ASSET_ERROR"
+
+
+class AssetNotFoundError(AssetError):
+    """Requested asset ID or file path could not be resolved."""
+
+    code = "ASSET_NOT_FOUND"
+
+
+class AssetValidationError(AssetError):
+    """Asset metadata or payload failed structural or visual quality validation."""
+
+    code = "ASSET_VALIDATION_ERROR"
+
+
+class AssetImportError(AssetError):
+    """Failed to parse or normalize an external 3D mesh or 2D sprite asset."""
+
+    code = "ASSET_IMPORT_ERROR"

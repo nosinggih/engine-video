@@ -158,6 +158,13 @@ class HeadlessRenderer:
             address_mode_u=wgpu.AddressMode.repeat,
             address_mode_v=wgpu.AddressMode.repeat,
         )
+        self._albedo_clamp_sampler = self._device.create_sampler(
+            label="hce_albedo_clamp_sampler",
+            mag_filter=wgpu.FilterMode.linear,
+            min_filter=wgpu.FilterMode.linear,
+            address_mode_u=wgpu.AddressMode.clamp_to_edge,
+            address_mode_v=wgpu.AddressMode.clamp_to_edge,
+        )
         self._post_sampler = self._device.create_sampler(
             label="hce_post_sampler",
             mag_filter=wgpu.FilterMode.nearest,
@@ -485,7 +492,7 @@ class HeadlessRenderer:
 
         width = cfg.width if cfg.width is not None else spec.resolution[0]
         height = cfg.height if cfg.height is not None else spec.resolution[1]
-        evaluated = scene.evaluate(time=cfg.time)
+        evaluated = scene.evaluate(time=cfg.time, base_dir=cfg.base_dir)
         active_shot, fade_black = resolve_active_shot(spec.shots, cfg.time)
         effective_cam_id = (
             cfg.camera_id
@@ -565,8 +572,30 @@ class HeadlessRenderer:
                 else default_mat
             )
             gpu_mesh = upload_mesh(self.ctx, eobj.mesh, label=eobj.id)
+            tex_path = mat_spec.texture_path
+            if tex_path is None and mat_spec.asset_id is not None:
+                from hce.assets.registry import AssetRegistry
+
+                if mat_spec.assets_root is not None:
+                    a_root = Path(mat_spec.assets_root)
+                    if not a_root.is_absolute() and cfg.base_dir is not None:
+                        a_root = (cfg.base_dir / a_root).resolve()
+                else:
+                    a_root = (
+                        (cfg.base_dir / "assets").resolve()
+                        if cfg.base_dir is not None
+                        else Path("assets").resolve()
+                    )
+                _meta, resolved_tex = AssetRegistry(a_root).resolve(mat_spec.asset_id)
+                tex_path = str(resolved_tex)
+
             tex_view, has_tex = self._load_material_texture(
-                mat_spec.texture_path, cfg.base_dir, tex_cache
+                tex_path, cfg.base_dir, tex_cache
+            )
+            albedo_sampler = (
+                self._albedo_clamp_sampler
+                if (mat_spec.texture_wrap == "clamp" or eobj.is_image_card)
+                else self._albedo_sampler
             )
 
             draw_world_matrix = (
@@ -618,7 +647,7 @@ class HeadlessRenderer:
                 entries=[
                     {"binding": 0, "resource": {"buffer": obj_ubuf}},
                     {"binding": 1, "resource": tex_view},
-                    {"binding": 2, "resource": self._albedo_sampler},
+                    {"binding": 2, "resource": albedo_sampler},
                 ],
             )
 

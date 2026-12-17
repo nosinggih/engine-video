@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "id": "stylized_lantern_v1",
+  "name": "Stylized Courtyard Lantern",
+  "kind": "mesh",
+  "category": "props",
+  "style": "stylized_toon",
+  "source": "imported",
+  "file": "model.glb",
+  "textures": [],
+  "tags": [
+    "lantern",
+    "prop",
+    "courtyard",
+    "warm"
+  ],
+  "pivot": "bottom_center",
+  "units": "meters",
+  "dimensions": [
+    0.92,
+    1.15,
+    0.8433
+  ],
+  "scale_factor": 0.958333,
+  "triangle_count": 452,
+  "has_uvs": true,
+  "has_normals": true,
+  "alpha_mode": "opaque",
+  "license": "project-internal",
+  "prompt_provenance": null,
+  "metadata": {
+    "source_format": "glb",
+    "source_had_normals": true,
+    "source_had_uvs": true,
+    "dropped_degenerate_triangles": 0,
+    "base_color_hint": [
+      0.96,
+      0.76,
+      0.28,
+      1.0
+    ]
+  }
+}

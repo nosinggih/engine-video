@@ -74,6 +74,7 @@ animate_app = typer.Typer(help="Create and inspect deterministic timeline animat
 style_app = typer.Typer(help="Configure stylized rendering, line-art, and post-processing.")
 layer2d_app = typer.Typer(help="Create and inspect screen-space 2D composition layers.")
 shot_app = typer.Typer(help="Sequence multi-camera shots and transitions.")
+asset_app = typer.Typer(help="Manage, import, cutout, search, and validate HCE assets.")
 schema_app = typer.Typer(help="Inspect and export machine-readable scene schemas.")
 
 app.add_typer(scene_app, name="scene")
@@ -85,6 +86,7 @@ app.add_typer(animate_app, name="animate")
 app.add_typer(style_app, name="style")
 app.add_typer(layer2d_app, name="layer2d")
 app.add_typer(shot_app, name="shot")
+app.add_typer(asset_app, name="asset")
 app.add_typer(schema_app, name="schema")
 
 
@@ -1317,6 +1319,292 @@ def cmd_render_frame(
         _emit_ok("render-frame", payload, as_json=as_json)
     except HCEError as exc:
         _emit_error("render-frame", exc, as_json=as_json)
+
+
+@asset_app.command("init")
+def cmd_asset_init(
+    directory: Path = typer.Argument(
+        Path("assets"), help="Root directory for the HCE assets taxonomy."
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
+) -> None:
+    """Scaffold the canonical assets/ directory structure and catalog manifest."""
+    try:
+        from hce.assets.registry import init_asset_workspace
+
+        root = init_asset_workspace(directory)
+        _emit_ok(
+            "asset init",
+            {"assets_root": str(root), "catalog": str(root / "manifests" / "catalog.json")},
+            as_json=as_json,
+        )
+    except HCEError as exc:
+        _emit_error("asset init", exc, as_json=as_json)
+
+
+@asset_app.command("register")
+def cmd_asset_register(
+    asset_dir: Path = typer.Argument(..., help="Directory containing the asset payload file."),
+    asset_id: str = typer.Option(..., "--id", help="Unique asset identifier."),
+    file_name: str = typer.Option(..., "--file", help="Relative primary file inside asset_dir."),
+    name: str | None = typer.Option(None, "--name", help="Human-readable asset name."),
+    kind: Literal["mesh", "sprite", "backdrop", "texture", "material_pack"] = typer.Option(
+        "mesh", "--kind", help="Asset kind."
+    ),
+    category: str = typer.Option("props", "--category", help="Asset category folder/label."),
+    style: str = typer.Option("stylized", "--style", help="Visual style tag."),
+    source: Literal["handcrafted", "procedural", "ai_generated", "imported"] = typer.Option(
+        "imported", "--source", help="Asset provenance source."
+    ),
+    tags: str = typer.Option("", "--tags", help="Comma-separated search tags."),
+    pivot: Literal["bottom_center", "center", "origin"] = typer.Option(
+        "bottom_center", "--pivot", help="Declared asset pivot convention."
+    ),
+    alpha_mode: Literal["opaque", "cutout", "blend"] = typer.Option(
+        "opaque", "--alpha-mode", help="Alpha mode (opaque|cutout|blend)."
+    ),
+    assets_root: Path = typer.Option(Path("assets"), "--assets-root", help="Assets root folder."),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
+) -> None:
+    """Register an asset directory with versioned asset.json and rebuild the catalog."""
+    try:
+        from hce.assets.registry import AssetRegistry
+        from hce.assets.schema import AssetMetadata
+
+        tag_list = [t.strip() for t in tags.split(",") if t.strip()]
+        meta = AssetMetadata(
+            id=asset_id,
+            name=name or asset_id,
+            kind=kind,
+            category=category,
+            style=style,
+            source=source,
+            file=file_name,
+            tags=tag_list,
+            pivot=pivot,
+            alpha_mode=alpha_mode,
+        )
+        reg = AssetRegistry(assets_root)
+        meta_path = reg.register(asset_dir, meta, rebuild_catalog=True)
+        _emit_ok(
+            "asset register",
+            {
+                "id": meta.id,
+                "metadata_path": str(meta_path),
+                "catalog": str(reg.catalog_path),
+            },
+            as_json=as_json,
+        )
+    except HCEError as exc:
+        _emit_error("asset register", exc, as_json=as_json)
+
+
+@asset_app.command("import")
+def cmd_asset_import(
+    source_file: Path = typer.Argument(..., help="External .glb, .gltf, or .obj mesh file."),
+    asset_id: str = typer.Option(..., "--id", help="Unique asset ID to register."),
+    name: str | None = typer.Option(None, "--name", help="Human-readable asset name."),
+    category: str = typer.Option("props", "--category", help="Library category subfolder."),
+    style: str = typer.Option("stylized", "--style", help="Visual style label."),
+    tags: str = typer.Option("", "--tags", help="Comma-separated search tags."),
+    up_axis: Literal["y", "z"] = typer.Option("y", "--up-axis", help="Source mesh up axis (y|z)."),
+    scale: float = typer.Option(1.0, "--scale", min=1e-6, help="Uniform scale multiplier."),
+    target_height: float | None = typer.Option(
+        None, "--target-height", min=1e-6, help="Optional target height in meters."
+    ),
+    pivot: Literal["bottom_center", "center", "origin"] = typer.Option(
+        "bottom_center", "--pivot", help="Target pivot alignment."
+    ),
+    flat_shaded: bool = typer.Option(
+        False, "--flat-shaded", help="Convert to flat low-poly facets."
+    ),
+    assets_root: Path = typer.Option(Path("assets"), "--assets-root", help="Assets root folder."),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
+) -> None:
+    """Import and normalize a .glb/.gltf/.obj mesh into assets/library/<category>/<id>/."""
+    try:
+        from hce.assets.importer import import_mesh_asset
+        from hce.assets.registry import AssetRegistry, init_asset_workspace
+
+        root = init_asset_workspace(assets_root)
+        dest_dir = root / "library" / category / asset_id
+        tag_list = [t.strip() for t in tags.split(",") if t.strip()]
+        meta, info, glb_path = import_mesh_asset(
+            source_file,
+            dest_dir,
+            asset_id=asset_id,
+            name=name,
+            category=category,
+            style=style,
+            tags=tag_list,
+            up_axis=up_axis,
+            scale_factor=scale,
+            target_height_m=target_height,
+            pivot=pivot,
+            flat_shaded=flat_shaded,
+        )
+        reg = AssetRegistry(root)
+        meta_path = reg.register(dest_dir, meta, rebuild_catalog=True)
+        _emit_ok(
+            "asset import",
+            {
+                "id": meta.id,
+                "model_path": str(glb_path),
+                "metadata_path": str(meta_path),
+                "triangles": info.mesh.triangle_count,
+                "vertices": info.mesh.vertex_count,
+                "dimensions": list(meta.dimensions or ()),
+                "scale_applied": info.scale_applied,
+            },
+            as_json=as_json,
+        )
+    except HCEError as exc:
+        _emit_error("asset import", exc, as_json=as_json)
+
+
+@asset_app.command("cutout")
+def cmd_asset_cutout(
+    input_image: Path = typer.Argument(..., help="Input PNG/JPG image on solid background."),
+    output: Path = typer.Option(..., "--output", "-o", help="Output defringed RGBA PNG path."),
+    threshold: float = typer.Option(42.0, "--threshold", min=0.0, help="Background RGB distance."),
+    feather: float = typer.Option(14.0, "--feather", min=0.0, help="Soft edge feather range."),
+    pad: int = typer.Option(4, "--pad", min=0, help="Transparent border padding in pixels."),
+    no_crop: bool = typer.Option(False, "--no-crop", help="Disable tight opaque bounding crop."),
+    flip: bool = typer.Option(False, "--flip", help="Flip sprite horizontally."),
+    register_id: str | None = typer.Option(
+        None, "--register-id", help="Optional asset ID to register in assets/library/<category>/."
+    ),
+    category: str = typer.Option("sprites", "--category", help="Category when registering."),
+    style: str = typer.Option("stylized", "--style", help="Visual style when registering."),
+    tags: str = typer.Option("", "--tags", help="Comma-separated tags when registering."),
+    assets_root: Path = typer.Option(Path("assets"), "--assets-root", help="Assets root folder."),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
+) -> None:
+    """Remove solid background, defringe edges, and pad a 2D sprite PNG for clean 3D billboards."""
+    try:
+        from hce.assets.cutout import CutoutOptions, process_sprite_cutout
+        from hce.assets.registry import AssetRegistry, init_asset_workspace
+        from hce.assets.schema import AssetMetadata
+
+        opts = CutoutOptions(
+            threshold=threshold,
+            feather=feather,
+            pad_px=pad,
+            crop_tight=not no_crop,
+            flip_horizontal=flip,
+        )
+        res = process_sprite_cutout(input_image, output, opts)
+        payload: dict[str, Any] = {
+            "output": str(res.output_path),
+            "width": res.width,
+            "height": res.height,
+            "aspect_ratio": round(res.aspect_ratio, 4),
+            "opaque_ratio": round(res.opaque_ratio, 4),
+            "bg_color_used": list(res.bg_color_used),
+            "defringe_rgb_used": list(res.defringe_rgb_used),
+        }
+
+        if register_id is not None:
+            root = init_asset_workspace(assets_root)
+            dest_dir = root / "library" / category / register_id
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            copied_png = dest_dir / res.output_path.name
+            if copied_png.resolve() != res.output_path.resolve():
+                copied_png.write_bytes(res.output_path.read_bytes())
+            tag_list = [t.strip() for t in tags.split(",") if t.strip()]
+            meta = AssetMetadata(
+                id=register_id,
+                kind="sprite",
+                category=category,
+                style=style,
+                source="ai_generated",
+                file=copied_png.name,
+                tags=tag_list,
+                pivot="bottom_center",
+                alpha_mode="cutout",
+                metadata={"width": res.width, "height": res.height},
+            )
+            reg = AssetRegistry(root)
+            meta_path = reg.register(dest_dir, meta, rebuild_catalog=True)
+            payload["registered_id"] = register_id
+            payload["metadata_path"] = str(meta_path)
+
+        _emit_ok("asset cutout", payload, as_json=as_json)
+    except HCEError as exc:
+        _emit_error("asset cutout", exc, as_json=as_json)
+
+
+@asset_app.command("search")
+def cmd_asset_search(
+    query: str | None = typer.Option(None, "--query", "-q", help="Free-text search terms."),
+    category: str | None = typer.Option(None, "--category", help="Filter by category."),
+    style: str | None = typer.Option(None, "--style", help="Filter by visual style."),
+    kind: Literal["mesh", "sprite", "backdrop", "texture", "material_pack"] | None = typer.Option(
+        None, "--kind", help="Filter by asset kind."
+    ),
+    source: Literal["handcrafted", "procedural", "ai_generated", "imported"] | None = typer.Option(
+        None, "--source", help="Filter by asset source."
+    ),
+    tag: list[str] = typer.Option([], "--tag", help="Required tag (repeatable)."),
+    max_triangles: int | None = typer.Option(
+        None, "--max-triangles", min=1, help="Filter meshes at or below triangle budget."
+    ),
+    library_only: bool = typer.Option(False, "--library-only", help="Exclude generated/ tier."),
+    assets_root: Path = typer.Option(Path("assets"), "--assets-root", help="Assets root folder."),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
+) -> None:
+    """Search registered local assets for AI-agent reuse before creating new geometry."""
+    try:
+        from hce.assets.registry import AssetRegistry
+
+        reg = AssetRegistry(assets_root)
+        matches = reg.search(
+            query=query,
+            category=category,
+            style=style,
+            kind=kind,
+            source=source,
+            tags=tag or None,
+            max_triangles=max_triangles,
+            include_generated=not library_only,
+        )
+        _emit_ok(
+            "asset search",
+            {
+                "count": len(matches),
+                "assets": [m.model_dump(mode="json") for m in matches],
+            },
+            as_json=as_json,
+        )
+    except HCEError as exc:
+        _emit_error("asset search", exc, as_json=as_json)
+
+
+@asset_app.command("validate")
+def cmd_asset_validate(
+    target: str = typer.Argument(..., help="Asset directory path, asset.json path, or asset ID."),
+    assets_root: Path = typer.Option(Path("assets"), "--assets-root", help="Assets root folder."),
+    as_json: bool = typer.Option(False, "--json", help="Emit structured JSON output."),
+) -> None:
+    """Validate an asset's metadata, mesh/image payload, bounds, and sprite alpha edges."""
+    try:
+        from hce.assets.registry import AssetRegistry
+        from hce.assets.validator import validate_asset
+
+        p = Path(target)
+        if p.exists():
+            asset_target: Path = p
+        else:
+            reg = AssetRegistry(assets_root)
+            entry = reg.resolve_entry(target)
+            asset_target = (reg.root_dir / entry.asset_dir).resolve()
+
+        report = validate_asset(asset_target)
+        _emit_ok("asset validate", report.model_dump(mode="json"), as_json=as_json)
+        if not report.valid:
+            raise typer.Exit(code=1)
+    except HCEError as exc:
+        _emit_error("asset validate", exc, as_json=as_json)
 
 
 if __name__ == "__main__":

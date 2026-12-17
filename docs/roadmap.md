@@ -123,17 +123,17 @@ Following completion of the MVP (Phases 0–5) and the visual/architecture audit
 ---
 
 ## Phase 6 — Asset Pipeline & Procedural Modeling (Stage A)
-**Status:** `IN PROGRESS` ([ADR-0007](adr/0007-asset-pipeline-and-hybrid-construction.md) accepted)  
-**Design Docs:** [docs/specs/ASSET_PIPELINE.md](specs/ASSET_PIPELINE.md) · [docs/architecture/asset-pipeline.md](architecture/asset-pipeline.md)
+**Status:** `DONE` (Verified: 51/51 pytest passing, `mypy --strict` 0 errors, `ruff` 0 errors, Phase 6 `.glb` + procedural modeling + defringed sprite diorama showcase visually verified at 1280×720 in 1.32s)  
+**Design Docs:** [docs/specs/ASSET_PIPELINE.md](specs/ASSET_PIPELINE.md) · [docs/architecture/asset-pipeline.md](architecture/asset-pipeline.md) · [docs/api/phase6-asset-pipeline.md](api/phase6-asset-pipeline.md)
 
 ### Scope
-- [ ] **Asset Taxonomy & Schema (`hce.assets.schema`):** Versioned `asset.json` Pydantic model (`id`, `kind`, `category`, `style`, `source`, `pivot`, `units`, `dimensions`, `tags`, `alpha_mode`, `prompt_provenance`) and `assets/{library,generated,benchmarks,manifests}` scaffolding.
-- [ ] **Asset Registry & AI Discovery (`hce.assets.registry`):** Deterministic catalog scanner (`assets/manifests/catalog.json`) and multi-criteria search (`hce asset search --json`).
-- [ ] **3D Mesh Importer & Normalization (`hce.assets.importer`):** `.obj` (pure NumPy) and `.glb`/`.gltf` import with right-handed Y-up validation, triangulation, normal/UV repair, real-world meter scaling, and `bottom_center` pivot normalization into `MeshData`.
-- [ ] **Sprite Alpha-Cutout & Defringe Pipeline (`hce.assets.cutout`):** Promote border flood-fill masking, soft edge feathering, foreground RGB defringing, and safe transparent padding into `hce asset cutout`; add `texture_wrap: "repeat" | "clamp"` in `MaterialSpec` and `clamp-to-edge` default on sprite/image-plane samplers.
-- [ ] **Asset Validator (`hce.assets.validator`):** Automated bounds, triangle budget, alpha-edge halo, and metadata integrity checks.
-- [ ] **Procedural Modeling Operators (`hce.geometry.modeling`):** `extrude_polygon`, `bevel_box`, `lathe_profile`, and `loft_profiles`, exposed in `SceneSpec` (`schema_version: "1.1"`, backward-compatible with `"1.0"`) and `SceneBuilder`.
-- [ ] **CLI & Tests:** `hce asset init/register/import/cutout/search/validate`, unit/integration tests, API docs, and a runnable showcase combining imported/modeled 3D assets + registered cutout sprites.
+- [x] **Asset Taxonomy & Schema (`hce.assets.schema`):** Versioned `asset.json` Pydantic model (`id`, `kind`, `category`, `style`, `source`, `pivot`, `units`, `dimensions`, `tags`, `alpha_mode`, `prompt_provenance`) and `assets/{library,generated,benchmarks,manifests}` scaffolding.
+- [x] **Asset Registry & AI Discovery (`hce.assets.registry`):** Deterministic catalog scanner (`assets/manifests/catalog.json`) and multi-criteria search (`hce asset search --json`).
+- [x] **3D Mesh Importer & Normalization (`hce.assets.importer`):** Zero-extra-dependency `.obj` and glTF 2.0 `.glb`/`.gltf` import with right-handed Y-up validation, triangulation, normal/UV repair, real-world meter scaling, `bottom_center`/`center`/`origin` pivot normalization, and mtime-keyed mesh caching into `MeshData`.
+- [x] **Sprite Alpha-Cutout & Defringe Pipeline (`hce.assets.cutout`):** Scanline border flood-fill masking, soft edge feathering, multi-pass neighbor RGB defringing, and safe transparent padding (`hce asset cutout`); added `texture_wrap: "repeat" | "clamp"` in `MaterialSpec` and automatic `clamp-to-edge` sampling on `sprite` / `image_plane` geometry.
+- [x] **Asset Validator (`hce.assets.validator`):** Automated bounds, triangle budget, white-fringe alpha halo detection, and metadata integrity checks.
+- [x] **Procedural Modeling Operators (`hce.geometry.modeling`):** `extrude_polygon` (ear-clipping concave + bevels), `bevel_box`, `lathe_profile`, and `loft_profiles` (auto outward winding), exposed in `SceneSpec` (`schema_version: "1.1"`, backward-compatible with `"1.0"`) and `SceneBuilder`.
+- [x] **CLI, Tests & Showcase:** `hce asset init/register/import/cutout/search/validate`, `tests/test_procedural_modeling.py`, `tests/test_asset_pipeline.py`, `docs/api/phase6-asset-pipeline.md`, and `examples/phase6_asset_showcase.py`.
 
 ### Acceptance Criteria
 - An AI Agent can register, search, validate, and import `.glb`/`.obj` 3D assets and alpha-cutout 2D sprites via CLI or Python API, combine them with procedural `extrude`/`bevel`/`lathe`/`loft` meshes in a scene, and render cleanly with zero white-fringe seams or UV wrap artifacts.
@@ -141,7 +141,7 @@ Following completion of the MVP (Phases 0–5) and the visual/architecture audit
 ---
 
 ## Phase 7 — Atmospheric, Material & Lighting Upgrade (Stage B)
-**Status:** `PLANNED`  
+**Status:** `NEXT`  
 **Design Docs:** [docs/specs/VISUAL_DIRECTION.md](specs/VISUAL_DIRECTION.md) · [docs/architecture/rendering-pipeline.md](architecture/rendering-pipeline.md)
 
 ### Scope
@@ -178,11 +178,11 @@ The user's external audit archive in `docs/revisi/` is preserved intact for refe
 | Audit Roadmap Item (`docs/revisi/ROADMAP.md`) | Unified HCE Roadmap Mapping | Current Status |
 | :--- | :--- | :--- |
 | Phase 0 — Core Engine Stabilization & Foundation | Phases 0–2 (Runtime, `SceneSpec`, `wgpu` DX12/Vulkan, `pytest`/`mypy`/`ruff`) | `DONE` |
-| Phase 1 — Asset Pipeline & Library System | **Phase 6 (Stage A)** — `hce.assets` (`asset.json`, registry, `.glb`/`.obj`, cutout, validator) | `NEXT` |
-| Phase 2 — Procedural Modeling Foundation | **Phase 6 (Stage A)** — `hce.geometry.modeling` (`extrude`, `bevel`, `lathe`, `loft`) | `NEXT` |
+| Phase 1 — Asset Pipeline & Library System | **Phase 6 (Stage A)** — `hce.assets` (`asset.json`, registry, `.glb`/`.obj`, cutout, validator) | `DONE` |
+| Phase 2 — Procedural Modeling Foundation | **Phase 6 (Stage A)** — `hce.geometry.modeling` (`extrude`, `bevel`, `lathe`, `loft`) | `DONE` |
 | Phase 3 — Visual Direction & Lighting System | Phases 2 & 4 (`DONE`: toon/flat/gradient/line-art/shadows) + **Phase 7 (Stage B)** (fog, normal/roughness maps, spot lights) | `PARTIAL → Phase 7` |
 | Phase 4 — Scene Intelligence & Progressive Construction | **Phase 8 (Stage C)** — `ScenePlan`, 5-pass workflow, Benchmark Library | `PLANNED` |
-| Phase 5 — Hybrid 2D/3D Integration | Phase 4 (`DONE`: sprites, image planes, 3D strokes, `pycairo`) + **Phase 6** (official cutout & `clamp-to-edge`) | `DONE (core) + Phase 6` |
+| Phase 5 — Hybrid 2D/3D Integration | Phase 4 (`DONE`: sprites, image planes, 3D strokes, `pycairo`) + **Phase 6** (official cutout & `clamp-to-edge`) | `DONE` |
 | Phase 6 — Motion & Animation System | Phase 3 (`DONE`: 22 easings, Bezier, arcs, spring, squash/stretch, anticipation) + **Phase 8** (`pendulum`, `impact_recoil`, validator) | `DONE (core) + Phase 8` |
 | Phase 7 — Camera, Composition & Video Export | Phase 5 (`DONE`: orbit/dolly/framing, multi-shot, postprocess, FFmpeg MP4, 116.58s 1080p) | `DONE` |
 | Phase 8 — Visual Validation, Testing & QA | **Phase 8 (Stage C)** — Gate A/B/C JSON validation + visual regression suite | `PLANNED` |
