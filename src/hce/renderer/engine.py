@@ -541,7 +541,7 @@ class HeadlessRenderer:
         )
 
         tex_cache = self._tex_cache
-        opaque_draws: list[tuple[GpuMesh, wgpu.GPUBindGroup, wgpu.GPUBindGroup, bool]] = []
+        opaque_draws: list[tuple[GpuMesh, wgpu.GPUBindGroup, wgpu.GPUBindGroup, bool, bool]] = []
         transparent_draws: list[tuple[float, GpuMesh, wgpu.GPUBindGroup]] = []
         framing: list[FramingDiagnostic] = []
 
@@ -633,7 +633,10 @@ class HeadlessRenderer:
                     layout=self._shadow_obj_bgl,
                     entries=[{"binding": 0, "resource": {"buffer": shadow_ubuf}}],
                 )
-                opaque_draws.append((gpu_mesh, main_obj_bg, shadow_obj_bg, eobj.outline_enabled))
+                cast_shadow = eobj.billboard_mode is None
+                opaque_draws.append(
+                    (gpu_mesh, main_obj_bg, shadow_obj_bg, eobj.outline_enabled, cast_shadow)
+                )
 
         transparent_draws.sort(key=lambda item: item[0], reverse=True)
 
@@ -720,7 +723,9 @@ class HeadlessRenderer:
         if shadows_enabled and opaque_draws:
             shadow_pass.set_pipeline(self._shadow_pipeline)
             shadow_pass.set_bind_group(0, shadow_scene_bg)
-            for gpu_mesh, _main_bg, shadow_obj_bg, _outline in opaque_draws:
+            for gpu_mesh, _main_bg, shadow_obj_bg, _outline, cast_shadow in opaque_draws:
+                if not cast_shadow:
+                    continue
                 shadow_pass.set_bind_group(1, shadow_obj_bg)
                 shadow_pass.set_vertex_buffer(0, gpu_mesh.vertex_buffer)
                 shadow_pass.set_index_buffer(gpu_mesh.index_buffer, wgpu.IndexFormat.uint32)
@@ -776,7 +781,7 @@ class HeadlessRenderer:
             )
             main_pass.set_pipeline(self._get_hull_pipeline(sample_count=cfg.samples))
             main_pass.set_bind_group(0, hull_scene_bg)
-            for gpu_mesh, _main_bg, shadow_obj_bg, outline_en in opaque_draws:
+            for gpu_mesh, _main_bg, shadow_obj_bg, outline_en, _cast_s in opaque_draws:
                 if not outline_en:
                     continue
                 main_pass.set_bind_group(1, shadow_obj_bg)
@@ -788,7 +793,7 @@ class HeadlessRenderer:
             opaque_pipe = self._get_main_pipeline(sample_count=cfg.samples, transparent=False)
             main_pass.set_pipeline(opaque_pipe)
             main_pass.set_bind_group(0, main_scene_bg)
-            for gpu_mesh, main_obj_bg, _shadow_bg, _outline in opaque_draws:
+            for gpu_mesh, main_obj_bg, _shadow_bg, _outline, _cast_s in opaque_draws:
                 main_pass.set_bind_group(1, main_obj_bg)
                 main_pass.set_vertex_buffer(0, gpu_mesh.vertex_buffer)
                 main_pass.set_index_buffer(gpu_mesh.index_buffer, wgpu.IndexFormat.uint32)

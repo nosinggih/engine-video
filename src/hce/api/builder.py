@@ -295,6 +295,7 @@ class SceneBuilder:
         rotation: Sequence[float] = (0.0, 0.0, 0.0),
         scale: Sequence[float] = (1.0, 1.0, 1.0),
         material_id: str | None = None,
+        outline_enabled: bool = True,
         tags: Sequence[str] = (),
     ) -> SceneBuilder:
         return self._add_node(
@@ -311,6 +312,7 @@ class SceneBuilder:
             rotation=rotation,
             scale=scale,
             material_id=material_id,
+            outline_enabled=outline_enabled,
             tags=tags,
         )
 

@@ -10,3 +10,5 @@ This directory tracks major architectural decisions for **Hybrid Cinematic Engin
 | [ADR-0004](0004-hybrid-2d-3d-composition-strategy.md) | Hybrid 2D/3D Composition and Stylized Line-Art Strategy | Accepted |
 | [ADR-0005](0005-deterministic-animation-and-motion-math.md) | Deterministic Timestamp Animation and 12-Principles Motion Math | Accepted |
 | [ADR-0006](0006-video-export-pipeline.md) | Video Export Pipeline (PNG Sequences + FFmpeg Raw-Frame Pipe) | Accepted |
+| [ADR-0007](0007-asset-pipeline-and-hybrid-construction.md) | Asset Pipeline, Procedural Modeling, and Hybrid Construction Strategy | Accepted |
+| [ADR-0008](0008-scene-intelligence-and-visual-validation.md) | Provider-Agnostic Scene Intelligence, Visual Validation, and Regression Suite | Accepted |

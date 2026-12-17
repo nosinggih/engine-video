@@ -1,0 +1,4400 @@
+schema_version: '1.0'
+name: tricycle_bumpy_road
+description: '5s rear-chase shot: tricycle hits rough bumpy road, lifts right side,
+  lands'
+fps: 30
+duration: 5.0
+resolution:
+- 1280
+- 720
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: grass_ground
+  name: grass_ground
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 4.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 60.0
+    depth: 60.0
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: grass_main
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: ahead_hills
+  name: ahead_hills
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 18.5
+    - 0.55
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: procedural_wave
+    width: 18.0
+    depth: 46.0
+    subdivisions_x: 10
+    subdivisions_z: 26
+    amplitude: 0.75
+    frequency: 0.32
+    phase: 0.0
+    flat_shaded: true
+  material_id: grass_main
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: dirt_path
+  name: dirt_path
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.0
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 26.0
+    depth: 2.5
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_road
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pothole_0
+  name: pothole_0
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -0.6
+    - 0.022
+    - -0.35
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 0.5909090909090908
+  geometry:
+    type: cylinder
+    radius_top: 0.49500000000000005
+    radius_bottom: 0.55
+    height: 0.03
+    segments: 10
+    capped: true
+    flat_shaded: true
+  material_id: pothole_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pothole_1
+  name: pothole_1
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.4
+    - 0.022
+    - 0.45
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 0.6333333333333333
+  geometry:
+    type: cylinder
+    radius_top: 0.675
+    radius_bottom: 0.75
+    height: 0.03
+    segments: 10
+    capped: true
+    flat_shaded: true
+  material_id: pothole_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pothole_2
+  name: pothole_2
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.6
+    - 0.022
+    - 0.55
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 0.6071428571428572
+  geometry:
+    type: cylinder
+    radius_top: 0.63
+    radius_bottom: 0.7
+    height: 0.03
+    segments: 10
+    capped: true
+    flat_shaded: true
+  material_id: pothole_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pothole_3
+  name: pothole_3
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.2
+    - 0.022
+    - -0.45
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 0.5833333333333334
+  geometry:
+    type: cylinder
+    radius_top: 0.54
+    radius_bottom: 0.6
+    height: 0.03
+    segments: 10
+    capped: true
+    flat_shaded: true
+  material_id: pothole_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bump_mound_main
+  name: bump_mound_main
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.85
+    - 0.02
+    - 0.62
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.45
+    - 0.42
+    - 0.95
+  geometry:
+    type: sphere
+    radius: 0.52
+    segments: 10
+    rings: 7
+    flat_shaded: true
+  material_id: dirt_rough
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bump_rock_hero
+  name: bump_rock_hero
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.92
+    - 0.14
+    - 0.58
+    rotation:
+    - 12.0
+    - 25.0
+    - -8.0
+    scale:
+    - 1.35
+    - 0.82
+    - 1.05
+  geometry:
+    type: sphere
+    radius: 0.28
+    segments: 7
+    rings: 5
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bump_rock_2
+  name: bump_rock_2
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.42
+    - 0.11
+    - 0.72
+    rotation:
+    - -10.0
+    - 40.0
+    - 15.0
+    scale:
+    - 1.2
+    - 0.75
+    - 0.9
+  geometry:
+    type: sphere
+    radius: 0.22
+    segments: 7
+    rings: 5
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bump_rock_3
+  name: bump_rock_3
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.35
+    - 0.08
+    - 0.82
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.1
+    - 0.65
+    - 0.9
+  geometry:
+    type: sphere
+    radius: 0.16
+    segments: 6
+    rings: 5
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bump_rock_left
+  name: bump_rock_left
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.85
+    - 0.06
+    - -0.85
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.2
+    - 0.55
+    - 0.9
+  geometry:
+    type: sphere
+    radius: 0.14
+    segments: 6
+    rings: 5
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pebble_0
+  name: pebble_0
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -0.1
+    - 0.044000000000000004
+    - 0.48
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.08
+    segments: 6
+    rings: 4
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pebble_1
+  name: pebble_1
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.6
+    - 0.0495
+    - 0.25
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.09
+    segments: 6
+    rings: 4
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pebble_2
+  name: pebble_2
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.18
+    - 0.05500000000000001
+    - 0.4
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.1
+    segments: 6
+    rings: 4
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pebble_3
+  name: pebble_3
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.7
+    - 0.044000000000000004
+    - 0.35
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.08
+    segments: 6
+    rings: 4
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pebble_4
+  name: pebble_4
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.15
+    - 0.0495
+    - 0.65
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.09
+    segments: 6
+    rings: 4
+    flat_shaded: true
+  material_id: rock_gray
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_0
+  name: tuft_0
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.2
+    - 0.0
+    - -1.6
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_0_b0
+  name: tuft_0_b0
+  parent_id: tuft_0
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.13860000000000003
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.0495
+    height: 0.30800000000000005
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_0_b1
+  name: tuft_0_b1
+  parent_id: tuft_0
+  visible: true
+  transform:
+    position:
+    - 0.05500000000000001
+    - 0.16830000000000003
+    - 0.033
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.0495
+    height: 0.37400000000000005
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_0_b2
+  name: tuft_0_b2
+  parent_id: tuft_0
+  visible: true
+  transform:
+    position:
+    - -0.05500000000000001
+    - 0.12375000000000001
+    - -0.022000000000000002
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.0495
+    height: 0.275
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_1
+  name: tuft_1
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.6
+    - 0.0
+    - 1.65
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_1_b0
+  name: tuft_1_b0
+  parent_id: tuft_1
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.1512
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.336
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_1_b1
+  name: tuft_1_b1
+  parent_id: tuft_1
+  visible: true
+  transform:
+    position:
+    - 0.06
+    - 0.1836
+    - 0.036
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.40800000000000003
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_1_b2
+  name: tuft_1_b2
+  parent_id: tuft_1
+  visible: true
+  transform:
+    position:
+    - -0.06
+    - 0.135
+    - -0.024
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.3
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_2
+  name: tuft_2
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -1.0
+    - 0.0
+    - -1.7
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_2_b0
+  name: tuft_2_b0
+  parent_id: tuft_2
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.12600000000000003
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.045
+    height: 0.28
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_2_b1
+  name: tuft_2_b1
+  parent_id: tuft_2
+  visible: true
+  transform:
+    position:
+    - 0.05
+    - 0.15300000000000002
+    - 0.03
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.045
+    height: 0.34
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_2_b2
+  name: tuft_2_b2
+  parent_id: tuft_2
+  visible: true
+  transform:
+    position:
+    - -0.05
+    - 0.1125
+    - -0.02
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.045
+    height: 0.25
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_3
+  name: tuft_3
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -0.4
+    - 0.0
+    - 1.75
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_3_b0
+  name: tuft_3_b0
+  parent_id: tuft_3
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.1449
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.05175
+    height: 0.322
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_3_b1
+  name: tuft_3_b1
+  parent_id: tuft_3
+  visible: true
+  transform:
+    position:
+    - 0.057499999999999996
+    - 0.17595000000000002
+    - 0.034499999999999996
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.05175
+    height: 0.391
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_3_b2
+  name: tuft_3_b2
+  parent_id: tuft_3
+  visible: true
+  transform:
+    position:
+    - -0.057499999999999996
+    - 0.129375
+    - -0.023
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.05175
+    height: 0.2875
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_4
+  name: tuft_4
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.2
+    - 0.0
+    - -1.65
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_4_b0
+  name: tuft_4_b0
+  parent_id: tuft_4
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.15750000000000003
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.056249999999999994
+    height: 0.35000000000000003
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_4_b1
+  name: tuft_4_b1
+  parent_id: tuft_4
+  visible: true
+  transform:
+    position:
+    - 0.0625
+    - 0.19125000000000003
+    - 0.0375
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.056249999999999994
+    height: 0.42500000000000004
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_4_b2
+  name: tuft_4_b2
+  parent_id: tuft_4
+  visible: true
+  transform:
+    position:
+    - -0.0625
+    - 0.140625
+    - -0.025
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.056249999999999994
+    height: 0.3125
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_5
+  name: tuft_5
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.0
+    - 0.0
+    - 1.7
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_5_b0
+  name: tuft_5_b0
+  parent_id: tuft_5
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.13860000000000003
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.0495
+    height: 0.30800000000000005
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_5_b1
+  name: tuft_5_b1
+  parent_id: tuft_5
+  visible: true
+  transform:
+    position:
+    - 0.05500000000000001
+    - 0.16830000000000003
+    - 0.033
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.0495
+    height: 0.37400000000000005
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_5_b2
+  name: tuft_5_b2
+  parent_id: tuft_5
+  visible: true
+  transform:
+    position:
+    - -0.05500000000000001
+    - 0.12375000000000001
+    - -0.022000000000000002
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.0495
+    height: 0.275
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_6
+  name: tuft_6
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 3.4
+    - 0.0
+    - -1.6
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_6_b0
+  name: tuft_6_b0
+  parent_id: tuft_6
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.1512
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.336
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_6_b1
+  name: tuft_6_b1
+  parent_id: tuft_6
+  visible: true
+  transform:
+    position:
+    - 0.06
+    - 0.1836
+    - 0.036
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.40800000000000003
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_6_b2
+  name: tuft_6_b2
+  parent_id: tuft_6
+  visible: true
+  transform:
+    position:
+    - -0.06
+    - 0.135
+    - -0.024
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.3
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_7
+  name: tuft_7
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 4.2
+    - 0.0
+    - 1.65
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_7_b0
+  name: tuft_7_b0
+  parent_id: tuft_7
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.1449
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.05175
+    height: 0.322
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_7_b1
+  name: tuft_7_b1
+  parent_id: tuft_7
+  visible: true
+  transform:
+    position:
+    - 0.057499999999999996
+    - 0.17595000000000002
+    - 0.034499999999999996
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.05175
+    height: 0.391
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_7_b2
+  name: tuft_7_b2
+  parent_id: tuft_7
+  visible: true
+  transform:
+    position:
+    - -0.057499999999999996
+    - 0.129375
+    - -0.023
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.05175
+    height: 0.2875
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_8
+  name: tuft_8
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 5.8
+    - 0.0
+    - -1.7
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_8_b0
+  name: tuft_8_b0
+  parent_id: tuft_8
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.1512
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.336
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_8_b1
+  name: tuft_8_b1
+  parent_id: tuft_8
+  visible: true
+  transform:
+    position:
+    - 0.06
+    - 0.1836
+    - 0.036
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.40800000000000003
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_8_b2
+  name: tuft_8_b2
+  parent_id: tuft_8
+  visible: true
+  transform:
+    position:
+    - -0.06
+    - 0.135
+    - -0.024
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.3
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_9
+  name: tuft_9
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 6.4
+    - 0.0
+    - 1.6
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_9_b0
+  name: tuft_9_b0
+  parent_id: tuft_9
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.13230000000000003
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.04725
+    height: 0.29400000000000004
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_9_b1
+  name: tuft_9_b1
+  parent_id: tuft_9
+  visible: true
+  transform:
+    position:
+    - 0.052500000000000005
+    - 0.16065000000000002
+    - 0.0315
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.04725
+    height: 0.35700000000000004
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_9_b2
+  name: tuft_9_b2
+  parent_id: tuft_9
+  visible: true
+  transform:
+    position:
+    - -0.052500000000000005
+    - 0.11812500000000001
+    - -0.021
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.04725
+    height: 0.2625
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_10
+  name: tuft_10
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 8.2
+    - 0.0
+    - -1.65
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_10_b0
+  name: tuft_10_b0
+  parent_id: tuft_10
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.16380000000000003
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.058499999999999996
+    height: 0.36400000000000005
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_10_b1
+  name: tuft_10_b1
+  parent_id: tuft_10
+  visible: true
+  transform:
+    position:
+    - 0.065
+    - 0.19890000000000002
+    - 0.039
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.058499999999999996
+    height: 0.44200000000000006
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_10_b2
+  name: tuft_10_b2
+  parent_id: tuft_10
+  visible: true
+  transform:
+    position:
+    - -0.065
+    - 0.14625000000000002
+    - -0.026000000000000002
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.058499999999999996
+    height: 0.325
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_11
+  name: tuft_11
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 8.8
+    - 0.0
+    - 1.7
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_11_b0
+  name: tuft_11_b0
+  parent_id: tuft_11
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.1512
+    - 0.0
+    rotation:
+    - 10.0
+    - 0.0
+    - -14.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.336
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_11_b1
+  name: tuft_11_b1
+  parent_id: tuft_11
+  visible: true
+  transform:
+    position:
+    - 0.06
+    - 0.1836
+    - 0.036
+    rotation:
+    - -8.0
+    - 35.0
+    - 16.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.40800000000000003
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tuft_11_b2
+  name: tuft_11_b2
+  parent_id: tuft_11
+  visible: true
+  transform:
+    position:
+    - -0.06
+    - 0.135
+    - -0.024
+    rotation:
+    - 12.0
+    - -40.0
+    - 10.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cone
+    radius: 0.054
+    height: 0.3
+    segments: 5
+    capped: true
+    flat_shaded: true
+  material_id: grass_tuft_light
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tri_travel
+  name: tri_travel
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.6
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tri_left_pivot
+  name: tri_left_pivot
+  parent_id: tri_travel
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - -0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tri_body
+  name: tri_body
+  parent_id: tri_left_pivot
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_root
+  name: wheel_front_root
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 1.02
+    - 0.5
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_tire
+  name: wheel_front_tire
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.5
+    radius_bottom: 0.5
+    height: 0.14
+    segments: 24
+    capped: true
+    flat_shaded: false
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_rim
+  name: wheel_front_rim
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.34
+    radius_bottom: 0.34
+    height: 0.14840000000000003
+    segments: 20
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_hub
+  name: wheel_front_hub
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.11
+    radius_bottom: 0.11
+    height: 0.1708
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_spoke_0
+  name: wheel_front_spoke_0
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.64
+    height: 0.025
+    depth: 0.15680000000000002
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_spoke_1
+  name: wheel_front_spoke_1
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 60.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.64
+    height: 0.025
+    depth: 0.15680000000000002
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_spoke_2
+  name: wheel_front_spoke_2
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 120.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.64
+    height: 0.025
+    depth: 0.15680000000000002
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_root
+  name: wheel_rear_left_root
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.36
+    - -0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_tire
+  name: wheel_rear_left_tire
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.36
+    radius_bottom: 0.36
+    height: 0.13
+    segments: 24
+    capped: true
+    flat_shaded: false
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_rim
+  name: wheel_rear_left_rim
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.24480000000000002
+    radius_bottom: 0.24480000000000002
+    height: 0.1378
+    segments: 20
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_hub
+  name: wheel_rear_left_hub
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.07919999999999999
+    radius_bottom: 0.07919999999999999
+    height: 0.1586
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_spoke_0
+  name: wheel_rear_left_spoke_0
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.025
+    depth: 0.1456
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_spoke_1
+  name: wheel_rear_left_spoke_1
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 60.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.025
+    depth: 0.1456
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_spoke_2
+  name: wheel_rear_left_spoke_2
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 120.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.025
+    depth: 0.1456
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_root
+  name: wheel_rear_right_root
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.36
+    - 0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_tire
+  name: wheel_rear_right_tire
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.36
+    radius_bottom: 0.36
+    height: 0.13
+    segments: 24
+    capped: true
+    flat_shaded: false
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_rim
+  name: wheel_rear_right_rim
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.24480000000000002
+    radius_bottom: 0.24480000000000002
+    height: 0.1378
+    segments: 20
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_hub
+  name: wheel_rear_right_hub
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.07919999999999999
+    radius_bottom: 0.07919999999999999
+    height: 0.1586
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_spoke_0
+  name: wheel_rear_right_spoke_0
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.025
+    depth: 0.1456
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_spoke_1
+  name: wheel_rear_right_spoke_1
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 60.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.025
+    depth: 0.1456
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_spoke_2
+  name: wheel_rear_right_spoke_2
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 120.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.025
+    depth: 0.1456
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: crank_right
+  name: crank_right
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.0
+      - 0.0
+      - 0.14
+    - - 0.0
+      - 0.0
+      - 0.22
+    - - 0.14
+      - -0.16
+      - 0.22
+    width: 0.036
+    closed: false
+    radial_segments: 6
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pedal_right
+  name: pedal_right
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.14
+    - -0.16
+    - 0.3
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.14
+    height: 0.045
+    depth: 0.16
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: crank_left
+  name: crank_left
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.0
+      - 0.0
+      - -0.14
+    - - 0.0
+      - 0.0
+      - -0.22
+    - - -0.14
+      - 0.16
+      - -0.22
+    width: 0.036
+    closed: false
+    radial_segments: 6
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pedal_left
+  name: pedal_left
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - -0.14
+    - 0.16
+    - -0.3
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.14
+    height: 0.045
+    depth: 0.16
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_axle
+  name: rear_axle
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.36
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.042
+    radius_bottom: 0.042
+    height: 1.28
+    segments: 12
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_deck
+  name: rear_deck
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.44
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.44
+    height: 0.07
+    depth: 0.92
+  material_id: basket_wood
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_basket_base
+  name: rear_basket_base
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.84
+    - 0.58
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.42
+    height: 0.24
+    depth: 0.72
+  material_id: basket_wood
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_basket_trim
+  name: rear_basket_trim
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.84
+    - 0.71
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.46
+    height: 0.05
+    depth: 0.76
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: cargo_ball
+  name: cargo_ball
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.84
+    - 0.88
+    - 0.08
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.17
+    segments: 14
+    rings: 10
+    flat_shaded: false
+  material_id: ball_blue
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: frame_backbone
+  name: frame_backbone
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.75
+      - 1.32
+      - 0.0
+    - - 0.45
+      - 1.04
+      - 0.0
+    - - 0.05
+      - 0.84
+      - 0.0
+    - - -0.38
+      - 0.64
+      - 0.0
+    - - -0.82
+      - 0.42
+      - 0.0
+    width: 0.11
+    closed: false
+    radial_segments: 10
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: frame_brace
+  name: frame_brace
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.66
+      - 1.12
+      - 0.0
+    - - 0.05
+      - 0.66
+      - 0.0
+    - - -0.78
+      - 0.4
+      - 0.0
+    width: 0.07
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_stay_left
+  name: rear_stay_left
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - -0.28
+      - 0.7
+      - 0.0
+    - - -0.56
+      - 0.52
+      - -0.3
+    - - -0.82
+      - 0.36
+      - -0.46
+    width: 0.065
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_stay_right
+  name: rear_stay_right
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - -0.28
+      - 0.7
+      - 0.0
+    - - -0.56
+      - 0.52
+      - 0.3
+    - - -0.82
+      - 0.36
+      - 0.46
+    width: 0.065
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: fork_left
+  name: fork_left
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.02
+      - 0.5
+      - -0.11
+    - - 0.94
+      - 0.88
+      - -0.11
+    - - 0.85
+      - 1.06
+      - -0.05
+    - - 0.72
+      - 1.44
+      - 0.0
+    width: 0.072
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: fork_right
+  name: fork_right
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.02
+      - 0.5
+      - 0.11
+    - - 0.94
+      - 0.88
+      - 0.11
+    - - 0.85
+      - 1.06
+      - 0.05
+    - - 0.72
+      - 1.44
+      - 0.0
+    width: 0.072
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: front_fender
+  name: front_fender
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.3412028043565858
+      - 0.9587251448018355
+      - 0.0
+    - - 1.2388094319539933
+      - 1.0154827179333665
+      - 0.0
+    - - 1.1268530374108652
+      - 1.049711222730692
+      - 0.0
+    - - 1.0102266523951213
+      - 1.0599147092875791
+      - 0.0
+    - - 0.8940274095674356
+      - 1.0456472362797318
+      - 0.0
+    - - 0.7833337734252084
+      - 1.007532360740524
+      - 0.0
+    - - 0.6829835870348528
+      - 0.947235885626484
+      - 0.0
+    - - 0.5973626350752477
+      - 0.8673930562346841
+      - 0.0
+    width: 0.14
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: steering_stem
+  name: steering_stem
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.72
+      - 1.4
+      - 0.0
+    - - 0.65
+      - 1.62
+      - 0.0
+    width: 0.07
+    closed: false
+    radial_segments: 8
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: handlebars
+  name: handlebars
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.5
+      - 1.66
+      - -0.56
+    - - 0.62
+      - 1.65
+      - -0.32
+    - - 0.65
+      - 1.62
+      - 0.0
+    - - 0.62
+      - 1.65
+      - 0.32
+    - - 0.5
+      - 1.66
+      - 0.56
+    width: 0.055
+    closed: false
+    radial_segments: 8
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: grip_left
+  name: grip_left
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.52
+      - 1.66
+      - -0.45
+    - - 0.48
+      - 1.66
+      - -0.62
+    width: 0.082
+    closed: false
+    radial_segments: 8
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: grip_right
+  name: grip_right
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.52
+      - 1.66
+      - 0.45
+    - - 0.48
+      - 1.66
+      - 0.62
+    width: 0.082
+    closed: false
+    radial_segments: 8
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: headlight_body
+  name: headlight_body
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.82
+    - 1.42
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - -90.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.095
+    radius_bottom: 0.075
+    height: 0.14
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bell
+  name: bell
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.62
+    - 1.7
+    - 0.24
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.055
+    segments: 12
+    rings: 8
+    flat_shaded: false
+  material_id: accent_yellow
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: seat_post
+  name: seat_post
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - -0.22
+      - 0.72
+      - 0.0
+    - - -0.3
+      - 1.18
+      - 0.0
+    width: 0.068
+    closed: false
+    radial_segments: 8
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: saddle_cushion
+  name: saddle_cushion
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.32
+    - 1.22
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.45
+    - 0.42
+    - 1.05
+  geometry:
+    type: sphere
+    radius: 0.22
+    segments: 16
+    rings: 12
+    flat_shaded: false
+  material_id: seat_brown
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: saddle_backrest
+  name: saddle_backrest
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.54
+    - 1.28
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 22.0
+    scale:
+    - 0.55
+    - 1.0
+    - 1.2
+  geometry:
+    type: cylinder
+    radius_top: 0.16
+    radius_bottom: 0.18
+    height: 0.12
+    segments: 12
+    capped: true
+    flat_shaded: false
+  material_id: seat_brown
+  outline_enabled: true
+  tags: []
+  metadata: {}
+materials:
+- id: grass_main
+  name: grass_main
+  style: gradient
+  base_color:
+  - 0.24
+  - 0.64
+  - 0.22
+  - 1.0
+  secondary_color:
+  - 0.45
+  - 0.82
+  - 0.28
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: grass_tuft_light
+  name: grass_tuft_light
+  style: toon
+  base_color:
+  - 0.42
+  - 0.8
+  - 0.26
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 2
+  texture_path: null
+- id: grass_tuft_dark
+  name: grass_tuft_dark
+  style: toon
+  base_color:
+  - 0.22
+  - 0.58
+  - 0.2
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 2
+  texture_path: null
+- id: dirt_road
+  name: dirt_road
+  style: toon
+  base_color:
+  - 0.72
+  - 0.56
+  - 0.36
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 2
+  texture_path: null
+- id: dirt_rough
+  name: dirt_rough
+  style: toon
+  base_color:
+  - 0.56
+  - 0.42
+  - 0.27
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 2
+  texture_path: null
+- id: rock_gray
+  name: rock_gray
+  style: toon
+  base_color:
+  - 0.54
+  - 0.53
+  - 0.5
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: pothole_dark
+  name: pothole_dark
+  style: flat
+  base_color:
+  - 0.35
+  - 0.26
+  - 0.17
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: frame_red
+  name: frame_red
+  style: toon
+  base_color:
+  - 0.94
+  - 0.18
+  - 0.2
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.72
+  - 0.62
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: chrome_silver
+  name: chrome_silver
+  style: toon
+  base_color:
+  - 0.9
+  - 0.93
+  - 0.97
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: rubber_dark
+  name: rubber_dark
+  style: toon
+  base_color:
+  - 0.15
+  - 0.16
+  - 0.2
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 2
+  texture_path: null
+- id: seat_brown
+  name: seat_brown
+  style: toon
+  base_color:
+  - 0.42
+  - 0.24
+  - 0.14
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: accent_yellow
+  name: accent_yellow
+  style: toon
+  base_color:
+  - 0.99
+  - 0.82
+  - 0.22
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: basket_wood
+  name: basket_wood
+  style: toon
+  base_color:
+  - 0.86
+  - 0.66
+  - 0.36
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: ball_blue
+  name: ball_blue
+  style: toon
+  base_color:
+  - 0.2
+  - 0.72
+  - 0.98
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+cameras:
+- id: cam_chase
+  name: cam_chase
+  projection: perspective
+  position:
+  - -7.4
+  - 1.65
+  - 0.65
+  target:
+  - -2.6
+  - 0.7
+  - 0.0
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 42.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+lights:
+- id: sun_day
+  name: sun_day
+  type: directional
+  color:
+  - 1.0
+  - 0.98
+  - 0.9
+  - 1.0
+  intensity: 1.25
+  direction:
+  - -0.45
+  - -1.0
+  - -0.5
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: sky_fill
+  name: sky_fill
+  type: ambient
+  color:
+  - 0.68
+  - 0.85
+  - 1.0
+  - 1.0
+  intensity: 0.52
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+animations:
+- id: clip_tri_travel_position_1
+  name: clip_tri_travel_position_1
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: tri_travel
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -3.6
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.0
+      value:
+      - 0.0
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.65
+      value:
+      - 1.05
+      - 0.08
+      - 0.0
+      interpolation: linear
+      easing: ease_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.25
+      value:
+      - 2.15
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: ease_in_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 5.4
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_tri_body_position_2
+  name: clip_tri_body_position_2
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: tri_body
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.58
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: oscillation
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      amplitude: 0.016
+      frequency: 4.5
+      phase: 0.0
+      damping: 0.0
+- id: clip_tri_left_pivot_rotation_3
+  name: clip_tri_left_pivot_rotation_3
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: tri_left_pivot
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.3
+      value:
+      - 1.5
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.85
+      value:
+      - -2.5
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.05
+      value:
+      - 3.5
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_quad
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.55
+      value:
+      - -28.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.85
+      value:
+      - -25.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.3
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_quad
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: spring_follow_through
+      stiffness: 15.0
+      damping_ratio: 0.45
+      substep_hz: 240
+- id: clip_cargo_ball_position_4
+  name: clip_cargo_ball_position_4
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cargo_ball
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -0.84
+      - 0.88
+      - 0.08
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.2
+      value:
+      - -0.84
+      - 0.88
+      - 0.08
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.2
+      value:
+      - -0.84
+      - 0.88
+      - 0.08
+      interpolation: arc
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.58
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - -0.84
+      - 0.88
+      - 0.08
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: overlap_delay
+      delay: 0.1
+    - type: spring_follow_through
+      stiffness: 18.0
+      damping_ratio: 0.42
+      substep_hz: 240
+- id: clip_wheel_front_root_rotation_5
+  name: clip_wheel_front_root_rotation_5
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: wheel_front_root
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - -1030.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_wheel_rear_left_root_rotation_6
+  name: clip_wheel_rear_left_root_rotation_6
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: wheel_rear_left_root
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - -1430.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_wheel_rear_right_root_rotation_7
+  name: clip_wheel_rear_right_root_rotation_7
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: wheel_rear_right_root
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - -1430.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_cam_cam_chase_position_8
+  name: clip_cam_cam_chase_position_8
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cam_chase
+    target_kind: camera
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -7.4
+      - 1.62
+      - 0.7
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.0
+      value:
+      - -3.8
+      - 1.6
+      - 0.72
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.75
+      value:
+      - -2.7
+      - 1.72
+      - 0.88
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.45
+      value:
+      - -1.55
+      - 1.56
+      - 0.72
+      interpolation: linear
+      easing: ease_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 1.6
+      - 1.62
+      - 0.68
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_cam_cam_chase_target_9
+  name: clip_cam_cam_chase_target_9
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cam_chase
+    target_kind: camera
+    property: target
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -2.4
+      - 0.72
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.0
+      value:
+      - 1.1
+      - 0.7
+      - 0.05
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.75
+      value:
+      - 2.0
+      - 0.84
+      - 0.05
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.45
+      value:
+      - 3.1
+      - 0.7
+      - 0.0
+      interpolation: linear
+      easing: ease_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 6.4
+      - 0.72
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+layers_2d:
+- id: bright_blue_sky
+  name: bright_blue_sky
+  placement: background
+  visible: true
+  opacity: 1.0
+  elements:
+  - type: rect
+    x: 0.0
+    y: 0.0
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.18
+    - 0.55
+    - 0.96
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.041666666666666664
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.212
+    - 0.5720000000000001
+    - 0.9626666666666667
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.08333333333333333
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.244
+    - 0.5940000000000001
+    - 0.9653333333333333
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.125
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.276
+    - 0.6160000000000001
+    - 0.968
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.16666666666666666
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.308
+    - 0.638
+    - 0.9706666666666667
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.20833333333333334
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.33999999999999997
+    - 0.66
+    - 0.9733333333333333
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.25
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.372
+    - 0.682
+    - 0.976
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.2916666666666667
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.404
+    - 0.7040000000000001
+    - 0.9786666666666667
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.3333333333333333
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.436
+    - 0.7260000000000001
+    - 0.9813333333333333
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.375
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.46799999999999997
+    - 0.748
+    - 0.984
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.4166666666666667
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.49999999999999994
+    - 0.77
+    - 0.9866666666666666
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.4583333333333333
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.532
+    - 0.792
+    - 0.9893333333333333
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.5
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.5640000000000001
+    - 0.8140000000000001
+    - 0.992
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.5416666666666666
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.596
+    - 0.8360000000000001
+    - 0.9946666666666666
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.5833333333333334
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.628
+    - 0.8580000000000001
+    - 0.9973333333333333
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.0
+    y: 0.625
+    width: 1.0
+    height: 0.04666666666666666
+    corner_radius: 0.0
+    fill_color:
+    - 0.6599999999999999
+    - 0.8800000000000001
+    - 1.0
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.82
+    cy: 0.17
+    radius: 0.12
+    fill_color:
+    - 1.0
+    - 0.96
+    - 0.68
+    - 0.22
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.82
+    cy: 0.17
+    radius: 0.082
+    fill_color:
+    - 1.0
+    - 0.95
+    - 0.58
+    - 0.42
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.82
+    cy: 0.17
+    radius: 0.052
+    fill_color:
+    - 1.0
+    - 0.97
+    - 0.72
+    - 1.0
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.22
+    cy: 0.19
+    radius: 0.055
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.95
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.28
+    cy: 0.155
+    radius: 0.072
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.97
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.34
+    cy: 0.185
+    radius: 0.056
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.95
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.2
+    y: 0.185
+    width: 0.16
+    height: 0.052
+    corner_radius: 0.025
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.96
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.58
+    cy: 0.26
+    radius: 0.044
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.9
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.63
+    cy: 0.235
+    radius: 0.056
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.93
+    stroke_color: null
+    stroke_width: 0.0
+  - type: circle
+    cx: 0.68
+    cy: 0.26
+    radius: 0.042
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.9
+    stroke_color: null
+    stroke_width: 0.0
+  - type: rect
+    x: 0.565
+    y: 0.255
+    width: 0.13
+    height: 0.044
+    corner_radius: 0.02
+    fill_color:
+    - 1.0
+    - 1.0
+    - 1.0
+    - 0.92
+    stroke_color: null
+    stroke_width: 0.0
+line_art:
+  enabled: true
+  color:
+  - 0.07
+  - 0.1
+  - 0.14
+  - 0.9
+  thickness: 1.3
+  depth_threshold: 0.05
+  normal_threshold: 0.45
+  use_inverted_hull: false
+  hull_width: 0.025
+post_process:
+  enabled: true
+  exposure: 1.03
+  contrast: 1.05
+  saturation: 1.08
+  tint:
+  - 1.0
+  - 1.0
+  - 1.0
+  vignette_strength: 0.1
+  vignette_softness: 0.55
+  bloom_strength: 0.14
+  bloom_threshold: 0.82
+shots: []
+active_camera_id: cam_chase
+metadata: {}

@@ -1,0 +1,3467 @@
+schema_version: '1.0'
+name: tricycle_hybrid_morning
+description: Hybrid AI-painted meadow + HCE deterministic 3D tricycle animation
+fps: 30
+duration: 5.0
+resolution:
+- 1280
+- 720
+background_color:
+- 0.08
+- 0.09
+- 0.12
+- 1.0
+objects:
+- id: meadow_floor
+  name: meadow_floor
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 5.5
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 28.0
+    depth: 36.0
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: meadow_base
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_0
+  name: dirt_seg_0
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -6.5
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_1
+  name: dirt_seg_1
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.7
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_2
+  name: dirt_seg_2
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -0.9000000000000004
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_3
+  name: dirt_seg_3
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.8999999999999986
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_4
+  name: dirt_seg_4
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 4.699999999999999
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_5
+  name: dirt_seg_5
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 7.5
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_6
+  name: dirt_seg_6
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 10.299999999999997
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_7
+  name: dirt_seg_7
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 13.099999999999998
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: dirt_seg_8
+  name: dirt_seg_8
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 15.899999999999999
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: plane
+    width: 2.82
+    depth: 2.55
+    subdivisions_x: 1
+    subdivisions_z: 1
+  material_id: dirt_textured
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: bump_mound
+  name: bump_mound
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.88
+    - 0.01
+    - 0.62
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.4
+    - 0.38
+    - 0.95
+  geometry:
+    type: sphere
+    radius: 0.5
+    segments: 12
+    rings: 8
+    flat_shaded: true
+  material_id: dirt_bump
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bump_rock_hero
+  name: bump_rock_hero
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.94
+    - 0.13
+    - 0.58
+    rotation:
+    - 12.0
+    - 25.0
+    - -8.0
+    scale:
+    - 1.35
+    - 0.8
+    - 1.05
+  geometry:
+    type: sphere
+    radius: 0.27
+    segments: 8
+    rings: 6
+    flat_shaded: true
+  material_id: rock_warm
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: bump_rock_2
+  name: bump_rock_2
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.42
+    - 0.1
+    - 0.72
+    rotation:
+    - -10.0
+    - 40.0
+    - 15.0
+    scale:
+    - 1.2
+    - 0.72
+    - 0.9
+  geometry:
+    type: sphere
+    radius: 0.2
+    segments: 7
+    rings: 5
+    flat_shaded: true
+  material_id: rock_warm
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: meadow_clump_0
+  name: meadow_clump_0
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -4.5
+    - 0.41400000000000003
+    - -1.65
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.45
+    height: 0.92
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_1
+  name: meadow_clump_1
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.0
+    - 0.3825
+    - -1.48
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.35
+    height: 0.85
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_2
+  name: meadow_clump_2
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -1.4
+    - 0.441
+    - -1.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.55
+    height: 0.98
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_3
+  name: meadow_clump_3
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.2
+    - 0.396
+    - -1.5
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.4
+    height: 0.88
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_4
+  name: meadow_clump_4
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 1.8
+    - 0.459
+    - -1.62
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.6
+    height: 1.02
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_5
+  name: meadow_clump_5
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 3.5
+    - 0.405
+    - -1.52
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.45
+    height: 0.9
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_6
+  name: meadow_clump_6
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 5.2
+    - 0.432
+    - -1.6
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.55
+    height: 0.96
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_7
+  name: meadow_clump_7
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 7.0
+    - 0.423
+    - -1.54
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.5
+    height: 0.94
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_8
+  name: meadow_clump_8
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 9.0
+    - 0.47250000000000003
+    - -1.62
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.65
+    height: 1.05
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_9
+  name: meadow_clump_9
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 11.2
+    - 0.45
+    - -1.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.6
+    height: 1.0
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_10
+  name: meadow_clump_10
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -4.2
+    - 0.405
+    - 1.64
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.45
+    height: 0.9
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_11
+  name: meadow_clump_11
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.5
+    - 0.387
+    - 1.54
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.38
+    height: 0.86
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_12
+  name: meadow_clump_12
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -0.8
+    - 0.423
+    - 1.62
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.5
+    height: 0.94
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_13
+  name: meadow_clump_13
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.9
+    - 0.41400000000000003
+    - 1.6
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.48
+    height: 0.92
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_14
+  name: meadow_clump_14
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.6
+    - 0.441
+    - 1.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.58
+    height: 0.98
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_15
+  name: meadow_clump_15
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 4.3
+    - 0.405
+    - 1.64
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.44
+    height: 0.9
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_16
+  name: meadow_clump_16
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 6.1
+    - 0.4275
+    - 1.56
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.55
+    height: 0.95
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_17
+  name: meadow_clump_17
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 8.0
+    - 0.459
+    - 1.62
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.62
+    height: 1.02
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_18
+  name: meadow_clump_18
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 10.0
+    - 0.441
+    - 1.6
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.58
+    height: 0.98
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_19
+  name: meadow_clump_19
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 12.2
+    - 0.468
+    - 1.64
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 1.68
+    height: 1.04
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_20
+  name: meadow_clump_20
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.5
+    - 0.5175
+    - -3.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.0
+    height: 1.15
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_21
+  name: meadow_clump_21
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -0.5
+    - 0.549
+    - -3.2
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.2
+    height: 1.22
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_22
+  name: meadow_clump_22
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 2.5
+    - 0.531
+    - -2.9
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.1
+    height: 1.18
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_23
+  name: meadow_clump_23
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 5.8
+    - 0.5625
+    - -3.1
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.2
+    height: 1.25
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_24
+  name: meadow_clump_24
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 9.2
+    - 0.5760000000000001
+    - -3.3
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.3
+    height: 1.28
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_25
+  name: meadow_clump_25
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 12.8
+    - 0.5940000000000001
+    - -3.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.4
+    height: 1.32
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_26
+  name: meadow_clump_26
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -2.8
+    - 0.5175
+    - 2.9
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.0
+    height: 1.15
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_27
+  name: meadow_clump_27
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 0.4
+    - 0.549
+    - 3.1
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.2
+    height: 1.22
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_28
+  name: meadow_clump_28
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 3.6
+    - 0.531
+    - 3.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.1
+    height: 1.18
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_29
+  name: meadow_clump_29
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 7.0
+    - 0.5625
+    - 3.2
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.2
+    height: 1.25
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_30
+  name: meadow_clump_30
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 10.5
+    - 0.5760000000000001
+    - 3.1
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.3
+    height: 1.28
+    billboard: cylindrical
+  material_id: foliage_a
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: meadow_clump_31
+  name: meadow_clump_31
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - 13.8
+    - 0.5940000000000001
+    - 3.3
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sprite
+    width: 2.4
+    height: 1.32
+    billboard: cylindrical
+  material_id: foliage_b
+  outline_enabled: false
+  tags: []
+  metadata: {}
+- id: tri_travel
+  name: tri_travel
+  parent_id: null
+  visible: true
+  transform:
+    position:
+    - -3.6
+    - 0.015
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tri_left_pivot
+  name: tri_left_pivot
+  parent_id: tri_travel
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - -0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: tri_body
+  name: tri_body
+  parent_id: tri_left_pivot
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_root
+  name: wheel_front_root
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 1.02
+    - 0.5
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_tire
+  name: wheel_front_tire
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.5
+    radius_bottom: 0.5
+    height: 0.14
+    segments: 24
+    capped: true
+    flat_shaded: false
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_rim
+  name: wheel_front_rim
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.34
+    radius_bottom: 0.34
+    height: 0.14840000000000003
+    segments: 20
+    capped: true
+    flat_shaded: false
+  material_id: cream_rim
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_hub
+  name: wheel_front_hub
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.11
+    radius_bottom: 0.11
+    height: 0.1708
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_spoke_0
+  name: wheel_front_spoke_0
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.64
+    height: 0.022
+    depth: 0.15680000000000002
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_spoke_1
+  name: wheel_front_spoke_1
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 60.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.64
+    height: 0.022
+    depth: 0.15680000000000002
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_front_spoke_2
+  name: wheel_front_spoke_2
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 120.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.64
+    height: 0.022
+    depth: 0.15680000000000002
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_root
+  name: wheel_rear_left_root
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.36
+    - -0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_tire
+  name: wheel_rear_left_tire
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.36
+    radius_bottom: 0.36
+    height: 0.13
+    segments: 24
+    capped: true
+    flat_shaded: false
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_rim
+  name: wheel_rear_left_rim
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.24480000000000002
+    radius_bottom: 0.24480000000000002
+    height: 0.1378
+    segments: 20
+    capped: true
+    flat_shaded: false
+  material_id: cream_rim
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_hub
+  name: wheel_rear_left_hub
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.07919999999999999
+    radius_bottom: 0.07919999999999999
+    height: 0.1586
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_spoke_0
+  name: wheel_rear_left_spoke_0
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.022
+    depth: 0.1456
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_spoke_1
+  name: wheel_rear_left_spoke_1
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 60.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.022
+    depth: 0.1456
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_left_spoke_2
+  name: wheel_rear_left_spoke_2
+  parent_id: wheel_rear_left_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 120.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.022
+    depth: 0.1456
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_root
+  name: wheel_rear_right_root
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.36
+    - 0.58
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry: null
+  material_id: null
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_tire
+  name: wheel_rear_right_tire
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.36
+    radius_bottom: 0.36
+    height: 0.13
+    segments: 24
+    capped: true
+    flat_shaded: false
+  material_id: rubber_dark
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_rim
+  name: wheel_rear_right_rim
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.24480000000000002
+    radius_bottom: 0.24480000000000002
+    height: 0.1378
+    segments: 20
+    capped: true
+    flat_shaded: false
+  material_id: cream_rim
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_hub
+  name: wheel_rear_right_hub
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.07919999999999999
+    radius_bottom: 0.07919999999999999
+    height: 0.1586
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_spoke_0
+  name: wheel_rear_right_spoke_0
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.022
+    depth: 0.1456
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_spoke_1
+  name: wheel_rear_right_spoke_1
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 60.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.022
+    depth: 0.1456
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: wheel_rear_right_spoke_2
+  name: wheel_rear_right_spoke_2
+  parent_id: wheel_rear_right_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 120.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4608
+    height: 0.022
+    depth: 0.1456
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: crank_right
+  name: crank_right
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.0
+      - 0.0
+      - 0.14
+    - - 0.0
+      - 0.0
+      - 0.22
+    - - 0.14
+      - -0.16
+      - 0.22
+    width: 0.036
+    closed: false
+    radial_segments: 6
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pedal_right
+  name: pedal_right
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.14
+    - -0.16
+    - 0.3
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.14
+    height: 0.045
+    depth: 0.16
+  material_id: cream_rim
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: crank_left
+  name: crank_left
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.0
+      - 0.0
+      - -0.14
+    - - 0.0
+      - 0.0
+      - -0.22
+    - - -0.14
+      - 0.16
+      - -0.22
+    width: 0.036
+    closed: false
+    radial_segments: 6
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: pedal_left
+  name: pedal_left
+  parent_id: wheel_front_root
+  visible: true
+  transform:
+    position:
+    - -0.14
+    - 0.16
+    - -0.3
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.14
+    height: 0.045
+    depth: 0.16
+  material_id: cream_rim
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_axle
+  name: rear_axle
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.36
+    - 0.0
+    rotation:
+    - 90.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.04
+    radius_bottom: 0.04
+    height: 1.28
+    segments: 12
+    capped: true
+    flat_shaded: false
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_fender_left
+  name: rear_fender_left
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - -0.4562693304105357
+      - 0.57
+      - -0.58
+    - - -0.5282434844072211
+      - 0.6621227161422335
+      - -0.58
+    - - -0.6228219436299258
+      - 0.7308379890007493
+      - -0.58
+    - - -0.732677089856541
+      - 0.7708219923081983
+      - -0.58
+    - - -0.8492977189725326
+      - 0.7789769011091261
+      - -0.58
+    - - -0.9636484601967807
+      - 0.7546709007300816
+      - -0.58
+    - - -1.0668698059628385
+      - 0.6997871376374779
+      - -0.58
+    - - -1.150964516514823
+      - 0.6185778196367765
+      - -0.58
+    width: 0.14
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_fender_right
+  name: rear_fender_right
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - -0.4562693304105357
+      - 0.57
+      - 0.58
+    - - -0.5282434844072211
+      - 0.6621227161422335
+      - 0.58
+    - - -0.6228219436299258
+      - 0.7308379890007493
+      - 0.58
+    - - -0.732677089856541
+      - 0.7708219923081983
+      - 0.58
+    - - -0.8492977189725326
+      - 0.7789769011091261
+      - 0.58
+    - - -0.9636484601967807
+      - 0.7546709007300816
+      - 0.58
+    - - -1.0668698059628385
+      - 0.6997871376374779
+      - 0.58
+    - - -1.150964516514823
+      - 0.6185778196367765
+      - 0.58
+    width: 0.14
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_deck
+  name: rear_deck
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.82
+    - 0.43
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.44
+    height: 0.065
+    depth: 0.9
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_basket_base
+  name: rear_basket_base
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.84
+    - 0.56
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cube
+    width: 0.4
+    height: 0.22
+    depth: 0.68
+  material_id: basket_wood
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: cargo_ball
+  name: cargo_ball
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.84
+    - 0.82
+    - 0.08
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: sphere
+    radius: 0.16
+    segments: 14
+    rings: 10
+    flat_shaded: false
+  material_id: ball_sky
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: frame_backbone
+  name: frame_backbone
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.75
+      - 1.32
+      - 0.0
+    - - 0.42
+      - 1.1
+      - 0.0
+    - - 0.02
+      - 0.88
+      - 0.0
+    - - -0.42
+      - 0.66
+      - 0.0
+    - - -0.82
+      - 0.43
+      - 0.0
+    width: 0.105
+    closed: false
+    radial_segments: 10
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: rear_arch
+  name: rear_arch
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - -0.82
+      - 0.38
+      - -0.46
+    - - -0.74
+      - 0.64
+      - -0.32
+    - - -0.7
+      - 0.68
+      - 0.0
+    - - -0.74
+      - 0.64
+      - 0.32
+    - - -0.82
+      - 0.38
+      - 0.46
+    width: 0.075
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: fork_left
+  name: fork_left
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.02
+      - 0.5
+      - -0.11
+    - - 0.94
+      - 0.88
+      - -0.11
+    - - 0.85
+      - 1.06
+      - -0.05
+    - - 0.72
+      - 1.44
+      - 0.0
+    width: 0.072
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: fork_right
+  name: fork_right
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.02
+      - 0.5
+      - 0.11
+    - - 0.94
+      - 0.88
+      - 0.11
+    - - 0.85
+      - 1.06
+      - 0.05
+    - - 0.72
+      - 1.44
+      - 0.0
+    width: 0.072
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: front_fender
+  name: front_fender
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 1.3799610614244622
+      - 0.9289848881466277
+      - 0.0
+    - - 1.2829040751600989
+      - 0.994450652000999
+      - 0.0
+    - - 1.1743569192575196
+      - 1.0383065497254587
+      - 0.0
+    - - 1.05906362529671
+      - 1.0586358681455015
+      - 0.0
+    - - 0.9420630634623635
+      - 1.0545501184952795
+      - 0.0
+    - - 0.8284687197376255
+      - 1.0262278676401086
+      - 0.0
+    - - 0.7232452120294053
+      - 0.9749069338475986
+      - 0.0
+    - - 0.6309913125429615
+      - 0.9028302881896446
+      - 0.0
+    width: 0.14
+    closed: false
+    radial_segments: 8
+  material_id: frame_red
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: steering_stem
+  name: steering_stem
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.72
+      - 1.4
+      - 0.0
+    - - 0.65
+      - 1.62
+      - 0.0
+    width: 0.068
+    closed: false
+    radial_segments: 8
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: handlebars
+  name: handlebars
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.48
+      - 1.68
+      - -0.56
+    - - 0.6
+      - 1.65
+      - -0.3
+    - - 0.65
+      - 1.62
+      - 0.0
+    - - 0.6
+      - 1.65
+      - 0.3
+    - - 0.48
+      - 1.68
+      - 0.56
+    width: 0.052
+    closed: false
+    radial_segments: 8
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: grip_left
+  name: grip_left
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.5
+      - 1.67
+      - -0.44
+    - - 0.46
+      - 1.68
+      - -0.62
+    width: 0.082
+    closed: false
+    radial_segments: 8
+  material_id: cream_rim
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: grip_right
+  name: grip_right
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - 0.5
+      - 1.67
+      - 0.44
+    - - 0.46
+      - 1.68
+      - 0.62
+    width: 0.082
+    closed: false
+    radial_segments: 8
+  material_id: cream_rim
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: headlight_body
+  name: headlight_body
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.82
+    - 1.42
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - -90.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: cylinder
+    radius_top: 0.09
+    radius_bottom: 0.07
+    height: 0.14
+    segments: 14
+    capped: true
+    flat_shaded: false
+  material_id: accent_gold
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: seat_post
+  name: seat_post
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - 0.0
+    - 0.0
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+  geometry:
+    type: stroke_3d
+    points:
+    - - -0.22
+      - 0.74
+      - 0.0
+    - - -0.3
+      - 1.18
+      - 0.0
+    width: 0.064
+    closed: false
+    radial_segments: 8
+  material_id: chrome_silver
+  outline_enabled: true
+  tags: []
+  metadata: {}
+- id: saddle_cushion
+  name: saddle_cushion
+  parent_id: tri_body
+  visible: true
+  transform:
+    position:
+    - -0.32
+    - 1.22
+    - 0.0
+    rotation:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.45
+    - 0.42
+    - 1.08
+  geometry:
+    type: sphere
+    radius: 0.22
+    segments: 16
+    rings: 12
+    flat_shaded: false
+  material_id: leather_brown
+  outline_enabled: true
+  tags: []
+  metadata: {}
+materials:
+- id: meadow_base
+  name: meadow_base
+  style: gradient
+  base_color:
+  - 0.3
+  - 0.5
+  - 0.2
+  - 1.0
+  secondary_color:
+  - 0.5
+  - 0.7
+  - 0.28
+  - 1.0
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: dirt_textured
+  name: dirt_textured
+  style: toon
+  base_color:
+  - 1.0
+  - 0.98
+  - 0.94
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 4
+  texture_path: E:\APLIKASI\engine\examples\assets\hybrid_meadow\dirt_path_tex.png
+- id: dirt_bump
+  name: dirt_bump
+  style: toon
+  base_color:
+  - 0.64
+  - 0.48
+  - 0.31
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: rock_warm
+  name: rock_warm
+  style: toon
+  base_color:
+  - 0.58
+  - 0.54
+  - 0.48
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: foliage_a
+  name: foliage_a
+  style: flat
+  base_color:
+  - 1.0
+  - 1.0
+  - 0.98
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: E:\APLIKASI\engine\examples\assets\hybrid_meadow\foliage_clump.png
+- id: foliage_b
+  name: foliage_b
+  style: flat
+  base_color:
+  - 0.98
+  - 1.0
+  - 0.95
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: E:\APLIKASI\engine\examples\assets\hybrid_meadow\foliage_clump_flip.png
+- id: frame_red
+  name: frame_red
+  style: toon
+  base_color:
+  - 0.86
+  - 0.18
+  - 0.16
+  - 1.0
+  secondary_color:
+  - 1.0
+  - 0.88
+  - 0.68
+  - 1.0
+  opacity: 1.0
+  toon_steps: 4
+  texture_path: null
+- id: cream_rim
+  name: cream_rim
+  style: toon
+  base_color:
+  - 0.95
+  - 0.92
+  - 0.84
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: chrome_silver
+  name: chrome_silver
+  style: toon
+  base_color:
+  - 0.88
+  - 0.9
+  - 0.93
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 4
+  texture_path: null
+- id: rubber_dark
+  name: rubber_dark
+  style: toon
+  base_color:
+  - 0.18
+  - 0.18
+  - 0.2
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: leather_brown
+  name: leather_brown
+  style: toon
+  base_color:
+  - 0.58
+  - 0.34
+  - 0.18
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 4
+  texture_path: null
+- id: basket_wood
+  name: basket_wood
+  style: toon
+  base_color:
+  - 0.82
+  - 0.6
+  - 0.34
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: accent_gold
+  name: accent_gold
+  style: toon
+  base_color:
+  - 0.98
+  - 0.82
+  - 0.3
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+- id: ball_sky
+  name: ball_sky
+  style: toon
+  base_color:
+  - 0.24
+  - 0.72
+  - 0.96
+  - 1.0
+  secondary_color: null
+  opacity: 1.0
+  toon_steps: 3
+  texture_path: null
+cameras:
+- id: cam_chase
+  name: cam_chase
+  projection: perspective
+  position:
+  - -7.1
+  - 1.48
+  - 0.88
+  target:
+  - -2.2
+  - 0.72
+  - -0.05
+  up:
+  - 0.0
+  - 1.0
+  - 0.0
+  fov_deg: 40.0
+  ortho_size: 5.0
+  near: 0.1
+  far: 200.0
+lights:
+- id: morning_sun
+  name: morning_sun
+  type: directional
+  color:
+  - 1.0
+  - 0.94
+  - 0.8
+  - 1.0
+  intensity: 1.22
+  direction:
+  - -0.55
+  - -0.78
+  - -0.52
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+- id: morning_sky_fill
+  name: morning_sky_fill
+  type: ambient
+  color:
+  - 0.74
+  - 0.86
+  - 1.0
+  - 1.0
+  intensity: 0.56
+  direction:
+  - -0.5
+  - -1.0
+  - -0.4
+  position:
+  - 3.0
+  - 4.0
+  - 3.0
+  radius: 12.0
+  cast_shadows: true
+animations:
+- id: clip_tri_travel_position_1
+  name: clip_tri_travel_position_1
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: tri_travel
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -3.6
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.0
+      value:
+      - 0.0
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.65
+      value:
+      - 1.05
+      - 0.08
+      - 0.0
+      interpolation: linear
+      easing: ease_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.25
+      value:
+      - 2.15
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: ease_in_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 5.4
+      - 0.015
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_tri_body_position_2
+  name: clip_tri_body_position_2
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: tri_body
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.58
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: oscillation
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      amplitude: 0.014
+      frequency: 4.5
+      phase: 0.0
+      damping: 0.0
+- id: clip_tri_left_pivot_rotation_3
+  name: clip_tri_left_pivot_rotation_3
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: tri_left_pivot
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.3
+      value:
+      - 1.5
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 1.85
+      value:
+      - -2.5
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.05
+      value:
+      - 3.5
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_quad
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.55
+      value:
+      - -27.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.85
+      value:
+      - -24.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.3
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: ease_in_quad
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: spring_follow_through
+      stiffness: 15.0
+      damping_ratio: 0.45
+      substep_hz: 240
+- id: clip_cargo_ball_position_4
+  name: clip_cargo_ball_position_4
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cargo_ball
+    target_kind: object
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -0.84
+      - 0.82
+      - 0.08
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.2
+      value:
+      - -0.84
+      - 0.82
+      - 0.08
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.2
+      value:
+      - -0.84
+      - 0.82
+      - 0.08
+      interpolation: arc
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.55
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - -0.84
+      - 0.82
+      - 0.08
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers:
+    - type: overlap_delay
+      delay: 0.1
+    - type: spring_follow_through
+      stiffness: 18.0
+      damping_ratio: 0.42
+      substep_hz: 240
+- id: clip_wheel_front_root_rotation_5
+  name: clip_wheel_front_root_rotation_5
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: wheel_front_root
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - -1030.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_wheel_rear_left_root_rotation_6
+  name: clip_wheel_rear_left_root_rotation_6
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: wheel_rear_left_root
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - -1430.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_wheel_rear_right_root_rotation_7
+  name: clip_wheel_rear_right_root_rotation_7
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: wheel_rear_right_root
+    target_kind: object
+    property: rotation
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - 0.0
+      - 0.0
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 0.0
+      - 0.0
+      - -1430.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_cam_cam_chase_position_8
+  name: clip_cam_cam_chase_position_8
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cam_chase
+    target_kind: camera
+    property: position
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -7.1
+      - 1.48
+      - 0.88
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.0
+      value:
+      - -3.5
+      - 1.46
+      - 0.9
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.75
+      value:
+      - -2.45
+      - 1.58
+      - 1.02
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.45
+      value:
+      - -1.35
+      - 1.44
+      - 0.88
+      interpolation: linear
+      easing: ease_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 1.8
+      - 1.48
+      - 0.85
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+- id: clip_cam_cam_chase_target_9
+  name: clip_cam_cam_chase_target_9
+  start_time: 0.0
+  end_time: null
+  time_scale: 1.0
+  loop: false
+  weight: 1.0
+  tracks:
+  - target_id: cam_chase
+    target_kind: camera
+    property: target
+    blend_mode: override
+    keyframes:
+    - time: 0.0
+      value:
+      - -2.2
+      - 0.72
+      - -0.05
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.0
+      value:
+      - 1.2
+      - 0.7
+      - 0.0
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 2.75
+      value:
+      - 2.1
+      - 0.82
+      - 0.02
+      interpolation: linear
+      easing: ease_in_out_sine
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 3.45
+      value:
+      - 3.2
+      - 0.7
+      - -0.02
+      interpolation: linear
+      easing: ease_out_cubic
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    - time: 5.0
+      value:
+      - 6.5
+      - 0.72
+      - -0.05
+      interpolation: linear
+      easing: linear
+      bezier_handles: null
+      arc_height: 0.0
+      arc_axis:
+      - 0.0
+      - 1.0
+      - 0.0
+    modifiers: []
+layers_2d:
+- id: ai_painted_morning_sky
+  name: ai_painted_morning_sky
+  placement: background
+  visible: true
+  opacity: 1.0
+  elements:
+  - type: image
+    path: E:\APLIKASI\engine\examples\assets\hybrid_meadow\morning_backdrop.png
+    x: 0.0
+    y: -0.38
+    width: 1.0
+    height: 1.02
+    opacity: 1.0
+line_art:
+  enabled: true
+  color:
+  - 0.14
+  - 0.1
+  - 0.08
+  - 0.68
+  thickness: 1.1
+  depth_threshold: 0.05
+  normal_threshold: 0.48
+  use_inverted_hull: false
+  hull_width: 0.025
+post_process:
+  enabled: true
+  exposure: 1.02
+  contrast: 1.05
+  saturation: 1.06
+  tint:
+  - 1.02
+  - 1.0
+  - 0.96
+  vignette_strength: 0.14
+  vignette_softness: 0.55
+  bloom_strength: 0.22
+  bloom_threshold: 0.76
+shots: []
+active_camera_id: cam_chase
+metadata: {}
